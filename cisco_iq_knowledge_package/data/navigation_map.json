@@ -1,0 +1,1030 @@
+{
+  "_meta": {
+    "title": "Cisco IQ navigation map (latest version, Nov 2026)",
+    "as_of": "2026-11-28",
+    "spec_rule": "Latest observed version is the spec: Nov-2026 Cisco Live demo for GUI labels/order; latest release notes for capabilities. Screens not shown in Nov 2026 use the most recent official screenshot (Oct 2026) as last documented state. Older variants appear only under 'superseded'.",
+    "conventions": {
+      "screen_id": "Stable kebab-case ID; matches data/screen_inventory.csv 'id' and headings in 01_Cisco_IQ_GUI_and_Functionality_Guide.md",
+      "url_path": "Path under https://iq.cisco.com observed in the Nov-2026 demo; null = unknown (not invented). '{serial}' marks the asset serial segment.",
+      "order": "Array order = on-screen order where observed; where 'order_observed' is false the order is not shown in any source.",
+      "evidence": "Demo Nov-2026 | Docs screenshot | VA screenshot | Docs text | Video transcript | Secondary | Inferred"
+    }
+  },
+  "auth": [
+    {
+      "label": "Log In",
+      "screen_id": "scr-login",
+      "url_path": "/login/",
+      "evidence": [
+        "Demo Nov-2026",
+        "Docs text"
+      ]
+    },
+    {
+      "label": "Loading…",
+      "screen_id": "scr-loading",
+      "url_path": "/ui/",
+      "evidence": [
+        "Demo Nov-2026"
+      ]
+    },
+    {
+      "label": "Account selection",
+      "screen_id": "scr-account-selection",
+      "url_path": null,
+      "evidence": [
+        "Docs text"
+      ],
+      "note": "At login for multi-account users and via Profile > Change; 'Account Type' column for mixed partner/customer accounts"
+    }
+  ],
+  "global_shell": {
+    "top_bar": {
+      "left": [
+        "cisco IQ logo"
+      ],
+      "right_in_order": [
+        {
+          "label": "Notifications bell (red count badge)",
+          "screen_id": "scr-notifications-panel",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026"
+          ]
+        },
+        {
+          "label": "Help ?",
+          "screen_id": "scr-help-menu",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026",
+            "Docs text"
+          ],
+          "items": [
+            "Open a case > Cisco IQ Issue / Asset Issue",
+            "Report an Issue",
+            "Getting Started guide",
+            "Learning videos",
+            "Supported Product List",
+            "Offer Disclosure",
+            "AI Transparency technical note",
+            "Release notes / What's New"
+          ],
+          "items_order_observed": false
+        },
+        {
+          "label": "divider"
+        },
+        {
+          "label": "Profile: user name over account name + chevron",
+          "screen_id": "scr-profile-menu",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026",
+            "Docs text"
+          ],
+          "items": [
+            "User Settings",
+            "Change",
+            "Language"
+          ],
+          "items_order_observed": false
+        }
+      ],
+      "absent": [
+        "global search box",
+        "AI Assistant icon"
+      ],
+      "superseded": "Oct-2026 docs header had an AI Assistant ring icon before the bell [Docs screenshot]; VA v1.3.0 header has AI icon and no bell [VA screenshot]."
+    },
+    "page_level": [
+      {
+        "label": "Ask AI (outlined button, top right of page)",
+        "screen_id": "scr-ai-assistant",
+        "url_path": null,
+        "evidence": [
+          "Demo Nov-2026",
+          "Docs screenshot"
+        ]
+      },
+      {
+        "label": "Feedback (vertical tab on right edge)",
+        "url_path": null,
+        "evidence": [
+          "Demo Nov-2026"
+        ],
+        "superseded": "Floating round purple thumbs button (Oct 2026) [Docs screenshot]"
+      }
+    ],
+    "left_rail": "Every page has a left rail; first item is the module switcher '<Module> ›' which opens the Home menu popover.",
+    "home_menu": {
+      "label": "Home menu popover",
+      "screen_id": "scr-home-menu",
+      "url_path": null,
+      "evidence": [
+        "Demo Nov-2026"
+      ],
+      "groups": [
+        {
+          "label": "Home",
+          "state": "current (✓)"
+        },
+        {
+          "label": "Applications",
+          "items": [
+            {
+              "label": "Assets",
+              "module_id": "assets"
+            },
+            {
+              "label": "Support",
+              "module_id": "support",
+              "demo_state": "(Not running)"
+            },
+            {
+              "label": "Assessments",
+              "module_id": "assessments"
+            },
+            {
+              "label": "Automated Validation Framework",
+              "module_id": "automated-validation-framework"
+            }
+          ]
+        },
+        {
+          "label": "System",
+          "items": [
+            {
+              "label": "System Settings",
+              "module_id": "system-settings",
+              "demo_state": "(Not running)",
+              "visibility": "Account Administrators only [Docs text]"
+            }
+          ]
+        }
+      ],
+      "note": "'(Not running)' with ⊘ icon observed for Support and System Settings in the demo tenant; meaning undocumented."
+    },
+    "overlays_and_panels": [
+      {
+        "label": "User Settings",
+        "screen_id": "scr-user-settings",
+        "url_path": null,
+        "evidence": [
+          "Docs text"
+        ],
+        "tabs": [
+          "Personal Token Management",
+          "Support Case Preferences"
+        ]
+      },
+      {
+        "label": "Report an Issue form",
+        "screen_id": "scr-report-issue-form",
+        "url_path": null,
+        "evidence": [
+          "Docs text"
+        ]
+      },
+      {
+        "label": "In-app case creation wizard",
+        "screen_id": "scr-case-create-flow",
+        "url_path": null,
+        "evidence": [
+          "Docs text"
+        ],
+        "steps": [
+          "Select Asset",
+          "Describe Issue",
+          "Review Case",
+          "Submit"
+        ]
+      }
+    ]
+  },
+  "modules": [
+    {
+      "module_id": "home",
+      "switcher_label": "Home ›",
+      "evidence": [
+        "Demo Nov-2026"
+      ],
+      "rail": [
+        {
+          "label": "Launchpad",
+          "screen_id": "scr-launchpad",
+          "url_path": "/ui/platform-home/overview",
+          "evidence": [
+            "Demo Nov-2026"
+          ],
+          "default_landing": true,
+          "cards_in_order": [
+            "Welcome, <User Name>",
+            "Get Started (collapsible)",
+            "✦ Resilient Infrastructure Playbook for the AI Era (collapsible)",
+            "Applications (tiles: Assets, Support, … below fold)"
+          ],
+          "superseded": "Oct 2026: no rail; embedded 'AI Assistant' card; 'Modules' card [Docs screenshot]"
+        },
+        {
+          "label": "Dashboards",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026",
+            "Docs screenshot"
+          ],
+          "tabs": [
+            {
+              "label": "Hardware Planning",
+              "screen_id": "scr-dashboards-hardware-planning",
+              "url_path": null,
+              "evidence": [
+                "Docs screenshot"
+              ]
+            },
+            {
+              "label": "Peer Benchmarks",
+              "screen_id": "scr-dashboards-peer-benchmarks",
+              "url_path": null,
+              "evidence": [
+                "Docs screenshot",
+                "Docs text"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Cisco Support Tiers",
+          "screen_id": "scr-cisco-support-tiers",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026"
+          ]
+        }
+      ],
+      "rail_order_observed": true,
+      "other_home_areas_entry_point_unknown": [
+        {
+          "label": "Resilient Infrastructure Playbook",
+          "url_path": null,
+          "evidence": [
+            "Docs screenshot",
+            "Docs text"
+          ],
+          "tabs": [
+            {
+              "label": "Exposure Assessment",
+              "screen_id": "scr-playbook-exposure-assessment",
+              "url_path": null,
+              "evidence": [
+                "Docs screenshot",
+                "Docs text"
+              ]
+            },
+            {
+              "label": "Infrastructure Modernization",
+              "screen_id": "scr-playbook-infrastructure-modernization",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ],
+              "children": [
+                {
+                  "label": "Upgrade IOS-XE Software to Resolve Critical Advisories",
+                  "screen_id": "scr-playbook-iosxe-upgrade-workflow",
+                  "url_path": null,
+                  "evidence": [
+                    "Docs text"
+                  ],
+                  "stages": [
+                    "Plan",
+                    "Prepare",
+                    "Execute",
+                    "Verify"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Defense Resiliency",
+              "screen_id": "scr-playbook-defense-resiliency",
+              "url_path": null,
+              "evidence": [
+                "Docs screenshot"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Reports",
+          "url_path": null,
+          "evidence": [
+            "Docs screenshot",
+            "Docs text"
+          ],
+          "tabs": [
+            {
+              "label": "Your Reports",
+              "screen_id": "scr-reports-your-reports",
+              "url_path": null,
+              "evidence": [
+                "Docs screenshot"
+              ],
+              "children": [
+                {
+                  "label": "Report detail",
+                  "screen_id": "scr-reports-report-detail",
+                  "url_path": null,
+                  "evidence": [
+                    "Docs text"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Executive Reports",
+              "screen_id": "scr-reports-executive-reports",
+              "url_path": null,
+              "evidence": [
+                "Docs screenshot",
+                "Docs text"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Data Lens (beta)",
+          "screen_id": "scr-data-lens",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ],
+          "children": [
+            {
+              "label": "Estate Composition",
+              "screen_id": "scr-data-lens-estate-composition",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Resources > Cisco IQ API Docs",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        }
+      ]
+    },
+    {
+      "module_id": "assets",
+      "switcher_label": "Assets ›",
+      "evidence": [
+        "Docs text"
+      ],
+      "rail_order_observed": false,
+      "rail": [
+        {
+          "label": "Overview",
+          "screen_id": "scr-assets-overview",
+          "url_path": null,
+          "evidence": [
+            "Docs screenshot"
+          ]
+        },
+        {
+          "label": "Inventory",
+          "screen_id": "scr-assets-inventory",
+          "url_path": null,
+          "evidence": [
+            "Docs screenshot"
+          ],
+          "children": [
+            {
+              "label": "Asset detail",
+              "screen_id": "scr-asset-detail",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ],
+              "tabs": [
+                "Details",
+                "Product Alerts",
+                "Hardware",
+                "Software"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Service Contracts",
+          "screen_id": "scr-assets-service-contracts",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        },
+        {
+          "label": "Services EA Summary",
+          "screen_id": "scr-assets-services-ea-summary",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        },
+        {
+          "label": "End of Life",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ],
+          "children": [
+            {
+              "label": "Hardware End of Life",
+              "screen_id": "scr-assets-eol-hardware",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ]
+            },
+            {
+              "label": "Software End of Life",
+              "screen_id": "scr-assets-eol-software",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module_id": "assessments",
+      "switcher_label": "Assessments ›",
+      "evidence": [
+        "Demo Nov-2026"
+      ],
+      "rail_order_observed": true,
+      "rail": [
+        {
+          "label": "Overview",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026"
+          ],
+          "page_title": "Overview",
+          "tabs": [
+            {
+              "label": "Summary",
+              "screen_id": "scr-assessments-overview-summary",
+              "url_path": null,
+              "evidence": [
+                "Demo Nov-2026"
+              ]
+            },
+            {
+              "label": "Quantum",
+              "screen_id": "scr-assessments-overview-quantum",
+              "url_path": "/ui/assessments/dashboards/risk-overview",
+              "evidence": [
+                "Demo Nov-2026"
+              ]
+            },
+            {
+              "label": "Core Network",
+              "screen_id": "scr-assessments-overview-core-network",
+              "url_path": null,
+              "evidence": [
+                "Demo Nov-2026"
+              ]
+            },
+            {
+              "label": "+",
+              "evidence": [
+                "Demo Nov-2026"
+              ],
+              "note": "function not shown"
+            }
+          ],
+          "superseded": "Oct 2026 SaaS single-page 'Assessments Overview' (still the VA v1.3.0 layout: screen_id scr-assessments-overview)"
+        },
+        {
+          "label": "Findings by Asset",
+          "screen_id": "scr-findings-by-asset",
+          "url_path": "/ui/assessments/evaluated-assets",
+          "evidence": [
+            "Demo Nov-2026"
+          ],
+          "children": [
+            {
+              "label": "<asset> Evaluation Results",
+              "url_path": null,
+              "evidence": [
+                "Demo Nov-2026"
+              ],
+              "tabs": [
+                {
+                  "label": "Summary",
+                  "screen_id": "scr-asset-evaluation-summary",
+                  "url_path": "/ui/assessments/evaluated-assets/{serial}/summary",
+                  "evidence": [
+                    "Demo Nov-2026"
+                  ]
+                },
+                {
+                  "label": "Security Advisories",
+                  "screen_id": "scr-asset-evaluation-assessment-tab",
+                  "url_path": null,
+                  "evidence": [
+                    "Demo Nov-2026"
+                  ]
+                },
+                {
+                  "label": "Security Hardening",
+                  "screen_id": "scr-asset-evaluation-assessment-tab",
+                  "url_path": null,
+                  "evidence": [
+                    "Demo Nov-2026"
+                  ]
+                },
+                {
+                  "label": "Configuration",
+                  "screen_id": "scr-asset-evaluation-assessment-tab",
+                  "url_path": null,
+                  "evidence": [
+                    "Demo Nov-2026"
+                  ]
+                },
+                {
+                  "label": "Field Notices",
+                  "screen_id": "scr-asset-evaluation-assessment-tab",
+                  "url_path": null,
+                  "evidence": [
+                    "Demo Nov-2026"
+                  ]
+                },
+                {
+                  "label": "More ▾",
+                  "url_path": null,
+                  "evidence": [
+                    "Demo Nov-2026"
+                  ],
+                  "items": [
+                    {
+                      "label": "Quantum Readiness",
+                      "screen_id": "scr-asset-quantum-readiness",
+                      "url_path": "/ui/assessments/evaluated-assets/{serial}/quantum-readiness",
+                      "evidence": [
+                        "Demo Nov-2026"
+                      ]
+                    }
+                  ],
+                  "note": "Docs also list asset tabs Software Version, Certificates, Priority Bugs; current placement not shown"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "divider"
+        },
+        {
+          "label": "Security Advisories",
+          "screen_id": "scr-assessment-security-advisories",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026",
+            "Docs text"
+          ]
+        },
+        {
+          "label": "Security Hardening",
+          "screen_id": "scr-assessment-security-hardening",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026",
+            "Docs screenshot"
+          ]
+        },
+        {
+          "label": "Configuration",
+          "screen_id": "scr-assessment-configuration",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026",
+            "Docs text"
+          ]
+        },
+        {
+          "label": "Field Notices",
+          "screen_id": "scr-assessment-field-notices",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026",
+            "Docs text"
+          ]
+        },
+        {
+          "label": "Quantum-Safe Infrastructure",
+          "screen_id": "scr-quantum-readiness-assessment",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026",
+            "Docs screenshot"
+          ],
+          "page_title": "Quantum Readiness Assessment",
+          "children": [
+            {
+              "label": "Deep Insight detail",
+              "screen_id": "scr-qr-deep-insight-detail",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ]
+            },
+            {
+              "label": "Rule detail",
+              "screen_id": "scr-qr-rule-detail",
+              "url_path": null,
+              "evidence": [
+                "Docs screenshot",
+                "VA screenshot"
+              ],
+              "children": [
+                {
+                  "label": "Asset readiness: Readiness tab",
+                  "screen_id": "scr-qr-asset-readiness",
+                  "url_path": null,
+                  "evidence": [
+                    "Docs screenshot",
+                    "VA screenshot"
+                  ]
+                },
+                {
+                  "label": "Asset readiness: Asset and Rule Info tab",
+                  "screen_id": "scr-qr-asset-rule-info",
+                  "url_path": null,
+                  "evidence": [
+                    "Docs screenshot",
+                    "VA screenshot"
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": "Page, rule detail and asset readiness last documented Oct 2026"
+        },
+        {
+          "label": "divider"
+        },
+        {
+          "label": "Settings",
+          "screen_id": "scr-assessments-settings",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026"
+          ]
+        }
+      ],
+      "documented_but_not_in_current_rail": [
+        {
+          "label": "Software Release Conformance",
+          "screen_id": "scr-assessment-software-conformance",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        },
+        {
+          "label": "Certificate Expiration",
+          "screen_id": "scr-assessment-certificates",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        },
+        {
+          "label": "Priority Bugs",
+          "screen_id": "scr-assessment-priority-bugs",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        }
+      ],
+      "generic_drilldowns": [
+        {
+          "label": "Rule detail (any assessment)",
+          "screen_id": "scr-assessment-rule-detail",
+          "url_path": null,
+          "evidence": [
+            "Docs text",
+            "Docs screenshot"
+          ]
+        },
+        {
+          "label": "Asset result (any assessment): Result | Asset and Rule Info",
+          "screen_id": "scr-assessment-asset-result",
+          "url_path": null,
+          "evidence": [
+            "Docs screenshot"
+          ]
+        }
+      ],
+      "superseded": "Oct-2026 rail order: Overview, Findings by Asset, —, Security Advisories, Security Hardening, Configuration, Quantum Safe Infrastructure, Field Notices, Software Release Conformance, Certificate Expiration, (Priority Bugs) [VA screenshot]"
+    },
+    {
+      "module_id": "support",
+      "switcher_label": "Support ›",
+      "evidence": [
+        "Docs text"
+      ],
+      "rail_order_observed": false,
+      "rail": [
+        {
+          "label": "Overview",
+          "screen_id": "scr-support-overview",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        },
+        {
+          "label": "Cases",
+          "screen_id": "scr-support-cases",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ],
+          "children": [
+            {
+              "label": "Case detail",
+              "screen_id": "scr-support-case-detail",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ],
+              "tabs": [
+                "Summary",
+                "Notes",
+                "Files",
+                "Associated bugs",
+                "Associated RMAs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Your Cases",
+          "screen_id": "scr-support-your-cases",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        },
+        {
+          "label": "RMAs",
+          "screen_id": "scr-support-rmas",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ],
+          "children": [
+            {
+              "label": "RMA detail",
+              "screen_id": "scr-support-rma-detail",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Your RMAs",
+          "screen_id": "scr-support-your-rmas",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        }
+      ]
+    },
+    {
+      "module_id": "automated-validation-framework",
+      "switcher_label": null,
+      "evidence": [
+        "Demo Nov-2026"
+      ],
+      "rail": [
+        {
+          "label": "Automated Validation Framework",
+          "screen_id": "scr-automated-validation-framework",
+          "url_path": null,
+          "evidence": [
+            "Demo Nov-2026"
+          ],
+          "note": "Home menu entry only; content unknown"
+        }
+      ]
+    },
+    {
+      "module_id": "system-settings",
+      "switcher_label": null,
+      "evidence": [
+        "Docs text"
+      ],
+      "rail_order_observed": false,
+      "visibility": "Account Administrators only",
+      "rail": [
+        {
+          "label": "Account Details",
+          "screen_id": "scr-settings-account-details",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ],
+          "default": true
+        },
+        {
+          "label": "Data Connectors",
+          "screen_id": "scr-settings-data-connectors",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ],
+          "children": [
+            {
+              "label": "Add Cisco IQ Link",
+              "screen_id": "scr-settings-add-iq-link",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Service Contracts",
+          "screen_id": "scr-settings-service-contracts",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        },
+        {
+          "label": "Identity & Access",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ],
+          "children": [
+            {
+              "label": "Users",
+              "screen_id": "scr-settings-users",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ]
+            },
+            {
+              "label": "User Groups",
+              "screen_id": "scr-settings-user-groups",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ]
+            },
+            {
+              "label": "Resource Groups",
+              "screen_id": "scr-settings-resource-groups",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ]
+            },
+            {
+              "label": "Service Accounts",
+              "screen_id": "scr-settings-service-accounts",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ]
+            },
+            {
+              "label": "Partners",
+              "screen_id": "scr-settings-partners",
+              "url_path": null,
+              "evidence": [
+                "Docs text"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tags",
+          "screen_id": "scr-settings-tags",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        },
+        {
+          "label": "File Upload",
+          "screen_id": "scr-settings-file-upload",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ],
+          "tabs": [
+            "Files",
+            "Assets"
+          ]
+        },
+        {
+          "label": "Package Catalog",
+          "screen_id": "scr-settings-package-catalog",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        },
+        {
+          "label": "Virtual Appliances",
+          "screen_id": "scr-settings-virtual-appliances",
+          "url_path": null,
+          "evidence": [
+            "Docs text"
+          ]
+        }
+      ]
+    },
+    {
+      "module_id": "ai-assistant",
+      "switcher_label": null,
+      "evidence": [
+        "Docs screenshot",
+        "Docs text"
+      ],
+      "entry": "Ask AI button (page context preloaded)",
+      "rail": [
+        {
+          "label": "AI Assistant",
+          "screen_id": "scr-ai-assistant",
+          "url_path": null,
+          "evidence": [
+            "Docs screenshot"
+          ],
+          "panel_items": [
+            "New thread",
+            "Prompt library",
+            "Threads (Today / month groups)"
+          ],
+          "children": [
+            {
+              "label": "Prompt library",
+              "screen_id": "scr-ai-prompt-library",
+              "url_path": null,
+              "evidence": [
+                "Docs screenshot"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "virtual_appliance_v1_3_0": {
+    "note": "Separate on-prem deployment with its own UI; same module structure as SaaS with differences listed in the guide §4.13.",
+    "screens": [
+      {
+        "label": "Identity Providers",
+        "screen_id": "scr-va-identity-providers",
+        "url_path": null,
+        "evidence": [
+          "VA screenshot"
+        ]
+      },
+      {
+        "label": "Appliance text console – Main Menu",
+        "screen_id": "scr-va-console-main-menu",
+        "url_path": null,
+        "evidence": [
+          "VA screenshot"
+        ]
+      },
+      {
+        "label": "Assessments Overview (single page)",
+        "screen_id": "scr-assessments-overview",
+        "url_path": null,
+        "evidence": [
+          "VA screenshot"
+        ]
+      }
+    ]
+  }
+}

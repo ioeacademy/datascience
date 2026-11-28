@@ -337,7 +337,7 @@ Shown at login for multi-account users and via Profile > **Change**. List of acc
 - Path `/ui/platform-home/overview` [Demo Nov-2026]. Default landing page.
 - Rail [Demo Nov-2026]: **Home ›** (switcher), **Launchpad** (active), **Dashboards**, **Cisco Support Tiers**.
 - Main column, top to bottom [Demo Nov-2026]:
-  1. **"Welcome, <User Name>"**.
+  1. **"Welcome, &lt;User Name&gt;"**.
   2. **"Get Started"**: collapsible row with chevron.
   3. **"✦ Resilient Infrastructure Playbook for the AI Era"**: collapsible, subtitle "Follow each step to ensure your infrastructure is resilient to emerging threats."
   4. **"Applications"** card: "Unlock personalized, proactive, and predictive insights to enhance decision-making and improve operational efficiency." Tiles: **Assets** (cube icon); **Support** ("Easily open, monitor, and resolve your Cisco support cases with intelligent insights and proactive recommendations to accelerate issue resolution."); further tiles below the fold (not shown: gap).
@@ -629,7 +629,7 @@ Rail label and page title **"Findings by Asset"**. Path `/ui/assessments/evaluat
 #### Asset evaluation page › Summary tab `scr-asset-evaluation-summary`
 
 Path `/ui/assessments/evaluated-assets/<serial>/summary` (e.g., `SIMDEMONC62`) [Demo Nov-2026].
-- Back link **"← Findings By Asset"**; title **"<asset name> Evaluation Results"** (e.g., "Device_48_0_1_61 Evaluation Results"); subtitle = product description ("Catalyst 9300L 48p data ,4×10G Uplink, Base Switch"); **Ask AI** top right.
+- Back link **"← Findings By Asset"**; title **"&lt;asset name&gt; Evaluation Results"** (e.g., "Device_48_0_1_61 Evaluation Results"); subtitle = product description ("Catalyst 9300L 48p data ,4×10G Uplink, Base Switch"); **Ask AI** top right.
 - Tabs: **Summary | Security Advisories | Security Hardening | Configuration | Field Notices | More ▾** (More contains **Quantum Readiness**; the docs list further asset tabs Software Version, Certificates and Priority Bugs, whose current placement is not shown: gap).
 - **Asset Info** card with **"View full asset details"** link: Product ID (C9300L-48T-4X), Product type (Switches), IP address (48.0.1.61), Serial number (SIMDEMONC62), Software version (16.12.2), Location (SANTA CLARA,CA,USA), Support tier (`Signature` pink outlined pill), Last collection ⓘ ("6 hours ago").
 - **Quantum-readiness summary**: three pillar cards (same as the Quantum Readiness tab, §6.8).
@@ -647,7 +647,7 @@ See §6.8.
 
 #### Assessment pages (shared template)
 
-All assessment pages share one template [Docs screenshot] [Docs text]: H1 "<Name> Assessment" + "Ask AI"; collapsible **"About the Assessment"** (description + "Show more"); **"Assessment Pre-Conditions"** chip groups "Support Tiers", "Software Types" (with "+N"), "Telemetry Sources"; heading **"Execution Outcome"**; **"Summary"** card ("Rule Evaluation Count", "Entitled Asset Count"); optional **"Deep Insights"** (Signature); **"Rule Evaluations"** card (subtext "The number of assets evaluated by a rule may differ based on its pre-checks.", toolbar, AI Insights banner, table). Drill-down: rule → **rule detail** (`scr-assessment-rule-detail`) → asset → **asset result** page with tabs "Result" + "Asset and Rule Info" (`scr-assessment-asset-result`).
+All assessment pages share one template [Docs screenshot] [Docs text]: H1 "&lt;Name&gt; Assessment" + "Ask AI"; collapsible **"About the Assessment"** (description + "Show more"); **"Assessment Pre-Conditions"** chip groups "Support Tiers", "Software Types" (with "+N"), "Telemetry Sources"; heading **"Execution Outcome"**; **"Summary"** card ("Rule Evaluation Count", "Entitled Asset Count"); optional **"Deep Insights"** (Signature); **"Rule Evaluations"** card (subtext "The number of assets evaluated by a rule may differ based on its pre-checks.", toolbar, AI Insights banner, table). Drill-down: rule → **rule detail** (`scr-assessment-rule-detail`) → asset → **asset result** page with tabs "Result" + "Asset and Rule Info" (`scr-assessment-asset-result`).
 
 | Screen ID | Assessment | Result vocabulary | Notable columns / features | Evidence |
 |---|---|---|---|---|
@@ -706,7 +706,7 @@ Profile menu > User Settings: tabs **"Personal Token Management"** ("Add New") a
 | AI | Ask AI only with a GPU node | [Docs text] |
 | Quantum page | Title + blue **"✓ Active"** pill; pre-condition labels "Support tier", "Supported software types", "Telemetry requirements"; "Execution Outcome for Oct 16, 2026, 02:47 AM"; Summary "Rule evaluations 8", "Entitled assets ⓘ 2235"; rule table without "Last Evaluated" | [VA screenshot] |
 | Rule detail | "Evaluated on: …"; tiles "Passed", "Didn't pass", "Inconclusive", "Not applicable"; asset table titled "Asset Findings" with Quantum Safe Status as 3rd column | [VA screenshot] |
-| Asset result | Breadcrumb "Quantum Readiness Assessment > Evaluation: <Rule>"; H1 "<asset> Result" + "Didn't pass" pill; subtitle "Quantum Readiness: <Rule>"; tabs **"Result"** / **"Asset and Rule Information"**; "Based on inventory collected on …" | [VA screenshot] |
+| Asset result | Breadcrumb "Quantum Readiness Assessment > Evaluation: &lt;Rule&gt;"; H1 "&lt;asset&gt; Result" + "Didn't pass" pill; subtitle "Quantum Readiness: &lt;Rule&gt;"; tabs **"Result"** / **"Asset and Rule Information"**; "Based on inventory collected on …" | [VA screenshot] |
 | Overview | Same single-page layout as SaaS docs; 78-asset example | [VA screenshot] |
 | Identity | **Identity Providers** page `scr-va-identity-providers`: buttons "Download SP public certificate", "Download SP metadata"; empty state "No identity provider added yet" / "Add an identity provider to get started" / **"Add identity provider"**. SAML (Okta, ADFS, Entra ID), PKI/CBA | [VA screenshot] [Docs text] |
 | Appliance console | Text UI `scr-va-console-main-menu`: "Navigation Main Menu"; SYSTEM STATUS "Cisco IQ On-Prem Installed"; CONFIGURATION SETTINGS (IP Address/Mask, Gateway IP, DNS List, Search Domain, NTP List, Hostname); MAIN MENU [1] Configure Network Settings (DISABLED because the platform is installed), [2] Configure System Orchestrator (DISABLED…), [3] System Diagnostics, [4] Help, [5] About, [q] Quit | [VA screenshot] |
@@ -952,12 +952,12 @@ Path `/ui/assessments/evaluated-assets/<serial>/quantum-readiness`; reached via 
 #### Readiness tab `scr-qr-asset-readiness`
 
 SaaS [Docs screenshot]:
-- Breadcrumb **"Quantum Readiness Assessment › Secure Boot"**; H1 **"<asset name> Readiness"** + red pill **"⊗ Not ready"**; subtitle **"Quantum Readiness Assessment: Hardware refresh required"**; **"Evaluated on: Oct 19, 2026, 12:26 PM"**.
+- Breadcrumb **"Quantum Readiness Assessment › Secure Boot"**; H1 **"&lt;asset name&gt; Readiness"** + red pill **"⊗ Not ready"**; subtitle **"Quantum Readiness Assessment: Hardware refresh required"**; **"Evaluated on: Oct 19, 2026, 12:26 PM"**.
 - Tabs **"Readiness"** (active) | **"Asset and Rule Info"**.
-- **"Finding Details"** card: "Based on telemetry collected on Oct 19, 2026, 12:26 PM"; finding "PQC-based quantum-resistant Secure Boot is not supported."; **"Evidence"**: "**Matched on Product Family:** Cisco 4000 Series Integrated Services Routers", "**Matched on Product ID:** <blurred>".
+- **"Finding Details"** card: "Based on telemetry collected on Oct 19, 2026, 12:26 PM"; finding "PQC-based quantum-resistant Secure Boot is not supported."; **"Evidence"**: "**Matched on Product Family:** Cisco 4000 Series Integrated Services Routers", "**Matched on Product ID:** &lt;blurred&gt;".
 - **"Recommendation"** card: "Secure Boot (PQC Chain of Trust) is not supported. Hardware refresh required for compliance."; sub-panel **"✦ Suggested Actions"**: **"Hardware Refresh Guidance"**, "• **Recommended Platform:** Cisco 8000 Series Secure Router".
 
-VA variant [VA screenshot]: breadcrumb "Quantum Readiness Assessment > Evaluation: Encryption Method Swapping"; H1 "<asset> **Result**" + red "Didn't pass"; subtitle "Quantum Readiness: Encryption Method Swapping"; "Evaluated on: Oct 7, 2026, 1:24 PM"; tabs **"Result"** | **"Asset and Rule Information"**; "Based on inventory collected on Oct 7, 2026, 1:24 PM"; "Efficient Encryption Method Swapping is not supported. Hardware refresh is required."; Evidence "Matched on Software Type: IOS XR", "Matched on Product Family: Cisco ASR 9000 Series Aggregation Services Routers", "Matched on Product ID: ASR-9906".
+VA variant [VA screenshot]: breadcrumb "Quantum Readiness Assessment > Evaluation: Encryption Method Swapping"; H1 "&lt;asset&gt; **Result**" + red "Didn't pass"; subtitle "Quantum Readiness: Encryption Method Swapping"; "Evaluated on: Oct 7, 2026, 1:24 PM"; tabs **"Result"** | **"Asset and Rule Information"**; "Based on inventory collected on Oct 7, 2026, 1:24 PM"; "Efficient Encryption Method Swapping is not supported. Hardware refresh is required."; Evidence "Matched on Software Type: IOS XR", "Matched on Product Family: Cisco ASR 9000 Series Aggregation Services Routers", "Matched on Product ID: ASR-9906".
 
 Webinar corroboration: SSH rule drill-down "this device cannot pass the quantum safe status", hardware needs replacement, evidence matched "software product ID, [product] family and so on" [Video transcript].
 
@@ -1018,7 +1018,7 @@ Likely rule ↔ command mapping is given per rule in `data/pqc_rules_catalog.csv
 - **No "Run assessment" button.** "Evaluations are performed during telemetry processing; there is no on-demand 'run assessment from the UI' option today"; ad hoc runs tentatively 2HFY27 [Docs text].
 - The **Assessments API** "runs point-in-time analyses for selected assets" [Docs text].
 - IQ Link collection "24 hours or more" ⇒ a device fix shows up after a day or more [Docs text] [Inferred].
-- Freshness signals: SaaS "Last Evaluated" column; VA "Execution Outcome for <timestamp>"; "Evaluated on: …" and "Based on telemetry collected on …" on drill-downs; demo "Results for Apr 21, 2026" and "Last collection 6 hours ago" [Docs screenshot] [VA screenshot] [Demo Nov-2026].
+- Freshness signals: SaaS "Last Evaluated" column; VA "Execution Outcome for &lt;timestamp&gt;"; "Evaluated on: …" and "Based on telemetry collected on …" on drill-downs; demo "Results for Apr 21, 2026" and "Last collection 6 hours ago" [Docs screenshot] [VA screenshot] [Demo Nov-2026].
 
 ### 6.15 Export, reports and AI
 
@@ -1049,10 +1049,10 @@ Likely rule ↔ command mapping is given per rule in `data/pqc_rules_catalog.csv
 1. Rail › **Quantum-Safe Infrastructure** → "Quantum Readiness Assessment". 2. Check pre-conditions and Summary; read Deep Insights (Signature). 3. In **Rule Evaluations**, sort by Severity, click **Secure Boot**. 4. In the rule's asset table filter Result = Did not pass; click an asset. 5. **Readiness** tab: Finding Details, Evidence ("Matched on Product Family/ID"), Recommendation, Suggested Actions (Recommended Platform). 6. **Asset and Rule Info** › "View evaluated asset" for inventory context.
 
 **W3. Drill from device to rules** (demo path: `scr-findings-by-asset` → `scr-asset-evaluation-summary` → `scr-asset-quantum-readiness`)
-1. Rail › **Findings by Asset**; filter by Product type / Product family; scan the readiness columns. 2. Click a **Name** → "<asset> Evaluation Results". 3. **More ▾ › Quantum Readiness**. 4. Read pillar cards, the 4 outcome tiles, then **Results by rule** filtered by Result / Audit focus; click a rule link for detail.
+1. Rail › **Findings by Asset**; filter by Product type / Product family; scan the readiness columns. 2. Click a **Name** → "&lt;asset&gt; Evaluation Results". 3. **More ▾ › Quantum Readiness**. 4. Read pillar cards, the 4 outcome tiles, then **Results by rule** filtered by Result / Audit focus; click a rule link for detail.
 
 **W4. Export, report and follow up**
-1. **Export** the table in view (.csv/.xls) from Results by rule, Findings by Asset, Rule Evaluations or a rule's asset table. 2. On an Insights banner choose **Full Analysis**; customize it in natural language (webinar example: refocused to "priority order across all severity tiers" for a compliance auditor); **Save** as a named report; **Regenerate** later to create snapshots; **Download PDF**. 3. **Ask AI** from the page, or use Prompt Library topic "Assessments - Quantum". 4. The alert panel directs users to "Connect with your Cisco account team to plan hardware refreshes"; for refresh cases the Readiness tab names a recommended platform (e.g., Cisco 8000 Series Secure Router). 5. Device changes appear only after the next telemetry collection and evaluation (IQ Link schedule ≥ 24 h); freshness shows in Last Evaluated / Evaluated on / Results for <date>.
+1. **Export** the table in view (.csv/.xls) from Results by rule, Findings by Asset, Rule Evaluations or a rule's asset table. 2. On an Insights banner choose **Full Analysis**; customize it in natural language (webinar example: refocused to "priority order across all severity tiers" for a compliance auditor); **Save** as a named report; **Regenerate** later to create snapshots; **Download PDF**. 3. **Ask AI** from the page, or use Prompt Library topic "Assessments - Quantum". 4. The alert panel directs users to "Connect with your Cisco account team to plan hardware refreshes"; for refresh cases the Readiness tab names a recommended platform (e.g., Cisco 8000 Series Secure Router). 5. Device changes appear only after the next telemetry collection and evaluation (IQ Link schedule ≥ 24 h); freshness shows in Last Evaluated / Evaluated on / Results for &lt;date&gt;.
 
 
 ---

@@ -1,0 +1,1014 @@
+{
+  "_synthetic": {
+    "note": "Values come from the Nov-2026 Cisco Live demo tenant (itself seeded demo data) and from official Oct-2026 docs/VA screenshots, unless the JSON path is listed below. Listed paths hold invented values (names, counts, row-to-value mappings) used only to populate fields that the product shows but whose values the evidence does not give. No fields or features are invented: every field corresponds to a label seen on screen or named in Cisco docs. null = value unknown and deliberately not filled.",
+    "synthetic_paths": [
+      "tenant.user_display_name",
+      "tenant.account_name (on screen only 'Cisco IQ External…', truncated)",
+      "assessments.overview_summary_tab.security_assessments.*.bars (bar values not visible in demo)",
+      "assessments.overview_quantum_tab.infrastructure_summary.slices[*].derived_asset_count (derived from shown % and 1,290; pie shows % only)",
+      "assessments.findings_by_asset.rows[1..] (names, full product IDs where the screen truncated them, readiness chips, and the pairing of observed values to rows)",
+      "assessments.findings_by_asset.rows[0].counts (counts for the demo asset not visible)",
+      "support.cases (no case data appears in any source; field names follow Cisco docs; case number format not evidenced)"
+    ]
+  },
+  "_meta": {
+    "as_of": "2026-11-28",
+    "spec": "Latest version (Nov 2026). Blocks named last_documented_* are the most recent official screenshots (Oct 2026) for screens not shown in Nov 2026; superseded_* blocks are older variants kept only for reference.",
+    "ids": "screen_id values match data/screen_inventory.csv; rule_id values match data/pqc_rules_catalog.csv",
+    "sources": [
+      "sources/demo_extraction/cisco_live_demo_extraction.md",
+      "screenshots/official_docs_saas/*",
+      "screenshots/official_docs_virtual_appliance/*",
+      "sources/research_notes/*"
+    ]
+  },
+  "tenant": {
+    "user_display_name": "Demo User",
+    "account_name": "Cisco IQ External Demo",
+    "notifications_badge_count": 1,
+    "landing_path": "/ui/platform-home/overview"
+  },
+  "home_menu": {
+    "screen_id": "scr-home-menu",
+    "groups": [
+      {
+        "label": "Home",
+        "current": true
+      },
+      {
+        "label": "Applications",
+        "items": [
+          {
+            "label": "Assets",
+            "running": true
+          },
+          {
+            "label": "Support",
+            "running": false,
+            "display": "(Not running) Support"
+          },
+          {
+            "label": "Assessments",
+            "running": true
+          },
+          {
+            "label": "Automated Validation Framework",
+            "running": true
+          }
+        ]
+      },
+      {
+        "label": "System",
+        "items": [
+          {
+            "label": "System Settings",
+            "running": false,
+            "display": "(Not running) System Settings"
+          }
+        ]
+      }
+    ]
+  },
+  "launchpad": {
+    "screen_id": "scr-launchpad",
+    "rail": [
+      "Launchpad",
+      "Dashboards",
+      "Cisco Support Tiers"
+    ],
+    "welcome": "Welcome, Demo User",
+    "cards": [
+      {
+        "title": "Get Started",
+        "collapsible": true
+      },
+      {
+        "title": "Resilient Infrastructure Playbook for the AI Era",
+        "collapsible": true,
+        "subtitle": "Follow each step to ensure your infrastructure is resilient to emerging threats."
+      },
+      {
+        "title": "Applications",
+        "subtitle": "Unlock personalized, proactive, and predictive insights to enhance decision-making and improve operational efficiency.",
+        "tiles": [
+          {
+            "label": "Assets",
+            "description": "Up-to-date visibility and comprehensive view of assets to optimize utilization, reduce risk, and improve planning",
+            "description_source": "Docs screenshot (Oct 2026)"
+          },
+          {
+            "label": "Support",
+            "description": "Easily open, monitor, and resolve your Cisco support cases with intelligent insights and proactive recommendations to accelerate issue resolution."
+          },
+          {
+            "label": "Assessments",
+            "description": "Automated security assessments that evaluate device configurations and advisories to identify vulnerable assets",
+            "description_source": "Docs screenshot (Oct 2026); tile below the fold in Nov-2026 demo"
+          }
+        ]
+      }
+    ]
+  },
+  "assessments": {
+    "rail": [
+      "Overview",
+      "Findings by Asset",
+      "---",
+      "Security Advisories",
+      "Security Hardening",
+      "Configuration",
+      "Field Notices",
+      "Quantum-Safe Infrastructure",
+      "---",
+      "Settings"
+    ],
+    "overview_summary_tab": {
+      "screen_id": "scr-assessments-overview-summary",
+      "tabs": [
+        "Summary",
+        "Quantum",
+        "Core Network",
+        "+"
+      ],
+      "assets": {
+        "evaluated": 1290,
+        "with_rule_failures": 94
+      },
+      "security_assessments": {
+        "security_advisories_rules_with_failed_assets_by_severity": {
+          "bars": {
+            "Critical": 12,
+            "High": 41
+          }
+        },
+        "security_hardening_rules_with_failed_assets_by_severity": {
+          "bars": {
+            "High": 15,
+            "Medium": 48,
+            "Low": 17
+          }
+        }
+      }
+    },
+    "overview_quantum_tab": {
+      "screen_id": "scr-assessments-overview-quantum",
+      "url_path": "/ui/assessments/dashboards/risk-overview",
+      "migration_roadmap": {
+        "section": "Quantum-safe infrastructure",
+        "card_title": "Quantum-Safe Migration Roadmap",
+        "standard_selector": {
+          "label": "CNSA 2.0",
+          "flag": "US",
+          "confirmed_options": [
+            "CNSA 2.0"
+          ],
+          "other_options": null
+        },
+        "quantum_safe_assets": 65,
+        "total_assets": 1290,
+        "headline": "Only 65 of 1,290 total assets are quantum-safe.",
+        "body": "Today, only 5% of your assets meet quantum-safe standards. By 2030, 95% will require action to become quantum-safe.",
+        "progress_pct": 5,
+        "milestones": [
+          {
+            "pct": 0,
+            "by": null
+          },
+          {
+            "pct": 25,
+            "by": "Jan 2027"
+          },
+          {
+            "pct": 50,
+            "by": "Jan 2028"
+          },
+          {
+            "pct": 75,
+            "by": "Jan 2029"
+          },
+          {
+            "pct": 100,
+            "by": "Jan 2030"
+          }
+        ],
+        "alert": {
+          "pill": "Quantum safety alert",
+          "title": "Most networking assets detected are not quantum-safe.",
+          "body": "Connect with your Cisco account team to plan hardware refreshes and begin your transition to quantum-safe security."
+        }
+      },
+      "pillars": {
+        "section": "Quantum-safe pillars",
+        "cards": [
+          {
+            "label": "Secure communication",
+            "ready": 425,
+            "not_ready": 865,
+            "total": 1290
+          },
+          {
+            "label": "Secure platforms",
+            "ready": 322,
+            "not_ready": 968,
+            "total": 1290
+          },
+          {
+            "label": "Crypto agility",
+            "ready": 469,
+            "not_ready": 821,
+            "total": 1290
+          }
+        ],
+        "legend": [
+          "Ready",
+          "Not ready"
+        ]
+      },
+      "infrastructure_summary": {
+        "section": "Quantum-safe readiness",
+        "card_title": "Infrastructure summary",
+        "slices": [
+          {
+            "label": "Hardware refresh required",
+            "pct": 75,
+            "derived_asset_count": 968
+          },
+          {
+            "label": "Software upgrade required",
+            "pct": 10,
+            "derived_asset_count": 129
+          },
+          {
+            "label": "Feature activation required",
+            "pct": 10,
+            "derived_asset_count": 128
+          },
+          {
+            "label": "Quantum safe",
+            "pct": 5,
+            "derived_asset_count": 65
+          }
+        ]
+      }
+    },
+    "findings_by_asset": {
+      "screen_id": "scr-findings-by-asset",
+      "url_path": "/ui/assessments/evaluated-assets",
+      "total_results": 5332,
+      "quick_filters": [
+        "Product type",
+        "Product family"
+      ],
+      "columns": [
+        "Name",
+        "Importance",
+        "Product ID",
+        "Security Advisories",
+        "Security Hardening",
+        "Configuration",
+        "Field Notices",
+        "Secure communication readiness",
+        "Secure platform readiness"
+      ],
+      "columns_note": "Further columns are off-screen in the demo and not known.",
+      "readiness_values": [
+        "Quantum ready",
+        "Not quantum ready",
+        "Quantum ready (with future software release)"
+      ],
+      "rows": [
+        {
+          "name": "Device_48_0_1_61",
+          "serial": "SIMDEMONC62",
+          "importance": "Critical",
+          "product_id": "C9300L-48T-4X",
+          "counts": {
+            "security_advisories": 21,
+            "security_hardening": 23,
+            "configuration": 58,
+            "field_notices": 2
+          },
+          "secure_communication_readiness": "Quantum ready (with future software release)",
+          "secure_platform_readiness": "Not quantum ready"
+        },
+        {
+          "name": "BGL14-ACC-SW01",
+          "importance": "Critical",
+          "product_id": "WS-C2960X-48TD-L",
+          "counts": {
+            "security_advisories": 60,
+            "security_hardening": 19,
+            "configuration": 59,
+            "field_notices": 1
+          },
+          "secure_communication_readiness": "Not quantum ready",
+          "secure_platform_readiness": "Not quantum ready"
+        },
+        {
+          "name": "CP-STK-CORE01",
+          "importance": "Critical",
+          "product_id": "C9606R",
+          "counts": {
+            "security_advisories": 20,
+            "security_hardening": 27,
+            "configuration": 55,
+            "field_notices": 3
+          },
+          "secure_communication_readiness": "Quantum ready",
+          "secure_platform_readiness": "Not quantum ready"
+        },
+        {
+          "name": "Device_48_0_1_12",
+          "importance": "Critical",
+          "product_id": "C9300-48P",
+          "counts": {
+            "security_advisories": 32,
+            "security_hardening": 25,
+            "configuration": 53,
+            "field_notices": 2
+          },
+          "secure_communication_readiness": "Quantum ready (with future software release)",
+          "secure_platform_readiness": "Not quantum ready"
+        },
+        {
+          "name": "Device_48_0_1_27",
+          "importance": "Critical",
+          "product_id": "CDB-8U",
+          "counts": {
+            "security_advisories": 30,
+            "security_hardening": 23,
+            "configuration": 57,
+            "field_notices": 1
+          },
+          "secure_communication_readiness": "Not quantum ready",
+          "secure_platform_readiness": "Not quantum ready"
+        },
+        {
+          "name": "Device_48_0_1_33",
+          "importance": "Critical",
+          "product_id": "C9300L-24P-4G",
+          "counts": {
+            "security_advisories": 9,
+            "security_hardening": 19,
+            "configuration": 59,
+            "field_notices": 1
+          },
+          "secure_communication_readiness": "Quantum ready",
+          "secure_platform_readiness": "Not quantum ready"
+        }
+      ]
+    },
+    "asset_evaluation": {
+      "screen_ids": [
+        "scr-asset-evaluation-summary",
+        "scr-asset-quantum-readiness"
+      ],
+      "url_paths": {
+        "summary": "/ui/assessments/evaluated-assets/SIMDEMONC62/summary",
+        "quantum_readiness": "/ui/assessments/evaluated-assets/SIMDEMONC62/quantum-readiness"
+      },
+      "title": "Device_48_0_1_61 Evaluation Results",
+      "subtitle": "Catalyst 9300L 48p data ,4x10G Uplink, Base Switch",
+      "tabs": [
+        "Summary",
+        "Security Advisories",
+        "Security Hardening",
+        "Configuration",
+        "Field Notices",
+        "More"
+      ],
+      "more_menu": [
+        "Quantum Readiness"
+      ],
+      "asset_info": {
+        "product_id": "C9300L-48T-4X",
+        "product_type": "Switches",
+        "ip_address": "48.0.1.61",
+        "serial_number": "SIMDEMONC62",
+        "software_version": "16.12.2",
+        "location": "SANTA CLARA,CA,USA",
+        "support_tier": "Signature",
+        "last_collection": "6 hours ago"
+      },
+      "quantum_readiness_summary": {
+        "Secure communication": "Quantum ready (with future software release)",
+        "Secure platform": "Not quantum ready",
+        "Crypto agility": "Quantum ready"
+      },
+      "results_for": "Apr 21, 2026",
+      "summary_counts": {
+        "total": 16,
+        "passed": 9,
+        "did_not_pass": 7,
+        "inconclusive": 0,
+        "not_applicable": 0
+      },
+      "results_by_rule": {
+        "filters": [
+          "Severity",
+          "Result",
+          "Audit focus"
+        ],
+        "columns": [
+          "Rule",
+          "Severity",
+          "Result",
+          "Audit focus"
+        ],
+        "rows": [
+          {
+            "rule_id": "qr-secure-boot",
+            "rule": "Secure boot",
+            "severity": "Critical",
+            "result": "Did not pass",
+            "audit_focus": "Secure platform"
+          },
+          {
+            "rule_id": "qr-secure-storage",
+            "rule": "Secure Storage",
+            "severity": "Critical",
+            "result": "Did not pass",
+            "audit_focus": "Secure platform"
+          },
+          {
+            "rule_id": "qr-mgmt-plane-tls",
+            "rule": "Management Plane: TLS",
+            "severity": "Critical",
+            "result": "Did not pass",
+            "audit_focus": "Secure communic…"
+          },
+          {
+            "rule_id": "qr-mgmt-plane-tls-server",
+            "rule": "Management Plane: TLS (Server)",
+            "severity": "Critical",
+            "result": "Did not pass",
+            "audit_focus": "Secure communic…"
+          },
+          {
+            "rule_id": "qr-ctrl-plane-device-auth",
+            "rule": "Control Plane: Device-to-Device Authentication",
+            "severity": "Critical",
+            "result": "Did not pass",
+            "audit_focus": "Secure communic…"
+          },
+          {
+            "rule_id": "qr-data-plane-l2-macsec",
+            "rule": "Data Plane: Layer 2: MACsec/MACSec",
+            "severity": "Critical",
+            "result": "Did not pass",
+            "audit_focus": "Secure communic…"
+          },
+          {
+            "rule_id": "qr-data-plane-l2-wifi",
+            "rule": "Data Plane: Layer 2: WiFi",
+            "severity": "Critical",
+            "result": "Did not pass",
+            "audit_focus": "Secure communic…"
+          },
+          {
+            "rule_id": "qr-unknown-passed-01",
+            "rule": null,
+            "severity": null,
+            "result": "Passed",
+            "audit_focus": null
+          },
+          {
+            "rule_id": "qr-unknown-passed-02",
+            "rule": null,
+            "severity": null,
+            "result": "Passed",
+            "audit_focus": null
+          },
+          {
+            "rule_id": "qr-unknown-passed-03",
+            "rule": null,
+            "severity": null,
+            "result": "Passed",
+            "audit_focus": null
+          },
+          {
+            "rule_id": "qr-unknown-passed-04",
+            "rule": null,
+            "severity": null,
+            "result": "Passed",
+            "audit_focus": null
+          },
+          {
+            "rule_id": "qr-unknown-passed-05",
+            "rule": null,
+            "severity": null,
+            "result": "Passed",
+            "audit_focus": null
+          },
+          {
+            "rule_id": "qr-unknown-passed-06",
+            "rule": null,
+            "severity": null,
+            "result": "Passed",
+            "audit_focus": null
+          },
+          {
+            "rule_id": "qr-unknown-passed-07",
+            "rule": null,
+            "severity": null,
+            "result": "Passed",
+            "audit_focus": null
+          },
+          {
+            "rule_id": "qr-unknown-passed-08",
+            "rule": null,
+            "severity": null,
+            "result": "Passed",
+            "audit_focus": null
+          },
+          {
+            "rule_id": "qr-unknown-passed-09",
+            "rule": null,
+            "severity": null,
+            "result": "Passed",
+            "audit_focus": null
+          }
+        ],
+        "note": "audit_focus 'Secure communic…' is truncated on screen; full text not shown. The 9 passed rules were never displayed."
+      }
+    },
+    "last_documented_quantum_readiness_assessment_page": {
+      "screen_id": "scr-quantum-readiness-assessment",
+      "state_date": "Oct 2026 (8-rule model; Nov-2026 appearance not shown)",
+      "title": "Quantum Readiness Assessment",
+      "about_first_sentence": "The Quantum Safe Network Infrastructure Assessment provides an automated, comprehensive analysis of your network environment to determine its readiness for the quantum era.",
+      "pre_conditions": {
+        "Support Tiers": [
+          "Standard",
+          "Signature"
+        ],
+        "Software Types": [
+          "IOS-XE",
+          "IOS-XR",
+          "ASA",
+          "FTD",
+          "NX-OS",
+          "NX-OS ACI"
+        ],
+        "Software Types_display": "IOS-XE, IOS-XR, ASA, +3",
+        "Telemetry Sources": [
+          "Cisco IQ Link"
+        ]
+      },
+      "summary": {
+        "Rule Evaluation Count": 8,
+        "Entitled Asset Count": 1690
+      },
+      "deep_insights": {
+        "tier_pill": "Signature",
+        "basis": "Insights are based on data from your 599 Signature tier assets.",
+        "cards": [
+          {
+            "tag": "Problem",
+            "title": "Quantum Safe Products pillar reveals hardware unable to support PQC-based Secure Boot"
+          },
+          {
+            "tag": "Problem",
+            "title": "Hardware refresh required for quantum-safe communication protocols due to unsupported capabilities."
+          }
+        ]
+      },
+      "rule_evaluations": {
+        "columns": [
+          "Rule",
+          "Severity",
+          "Category",
+          "Did Not Pass",
+          "Passed",
+          "Unable To Evaluate",
+          "Not Applicable",
+          "Last Evaluated"
+        ],
+        "rows": [
+          {
+            "rule_id": "qr-secure-boot",
+            "rule": "Secure Boot",
+            "severity": "Critical",
+            "category": "Quantum Safe Products",
+            "did_not_pass": null,
+            "passed": null,
+            "unable_to_evaluate": 9,
+            "not_applicable": null,
+            "last_evaluated": "Oct 23, 2026"
+          },
+          {
+            "rule_id": "qr-encryption-method-swapping",
+            "rule": "Encryption Method Swapping",
+            "severity": "High",
+            "category": "Crypto Agility",
+            "did_not_pass": null,
+            "passed": null,
+            "unable_to_evaluate": 9,
+            "not_applicable": null,
+            "last_evaluated": "Oct 23, 2026"
+          },
+          {
+            "rule_id": "qr-mgmt-plane-tls",
+            "rule": "Transport Layer Security (TLS)",
+            "severity": "High",
+            "category": "Quantum Safe …",
+            "did_not_pass": null,
+            "passed": null,
+            "unable_to_evaluate": 9,
+            "not_applicable": null,
+            "last_evaluated": "Oct 23, 2026"
+          },
+          {
+            "rule_id": "qr-ssh",
+            "rule": "Secure Shell (SSH)",
+            "severity": "High",
+            "category": "Quantum Safe …",
+            "did_not_pass": null,
+            "passed": null,
+            "unable_to_evaluate": 9,
+            "not_applicable": null,
+            "last_evaluated": "Oct 23, 2026"
+          },
+          {
+            "rule_id": "qr-ipsec-rfc9370",
+            "rule": "IPsec RFC 9370",
+            "severity": "High",
+            "category": "Quantum Safe …",
+            "did_not_pass": null,
+            "passed": null,
+            "unable_to_evaluate": 9,
+            "not_applicable": null,
+            "last_evaluated": null
+          },
+          {
+            "rule_id": "qr-data-plane-l2-wifi",
+            "rule": "Wireless",
+            "severity": "High",
+            "category": "Quantum Safe …",
+            "did_not_pass": null,
+            "passed": null,
+            "unable_to_evaluate": 9,
+            "not_applicable": null,
+            "last_evaluated": null
+          },
+          {
+            "rule_id": "qr-sdwan",
+            "rule": "SD-WAN",
+            "severity": "High",
+            "category": "Quantum Safe …",
+            "did_not_pass": null,
+            "passed": null,
+            "unable_to_evaluate": 9,
+            "not_applicable": null,
+            "last_evaluated": null
+          },
+          {
+            "rule_id": "qr-data-plane-l2-macsec",
+            "rule": "MACsec",
+            "severity": "High",
+            "category": "Quantum Safe …",
+            "did_not_pass": null,
+            "passed": null,
+            "unable_to_evaluate": 9,
+            "not_applicable": null,
+            "last_evaluated": null
+          }
+        ],
+        "note": "Unable To Evaluate = 9 for every rule in the SaaS screenshot; other counts not legible/known. Order: first four rows as seen in SaaS screenshot, rest per VA list. Category 'Quantum Safe …' is truncated on screen."
+      }
+    },
+    "last_documented_asset_readiness_examples": [
+      {
+        "screen_id": "scr-qr-asset-readiness",
+        "source": "Docs screenshot (SaaS, Oct 2026)",
+        "breadcrumb": "Quantum Readiness Assessment › Secure Boot",
+        "badge": "Not ready",
+        "subtitle": "Quantum Readiness Assessment: Hardware refresh required",
+        "evaluated_on": "Oct 19, 2026, 12:26 PM",
+        "tabs": [
+          "Readiness",
+          "Asset and Rule Info"
+        ],
+        "finding": "PQC-based quantum-resistant Secure Boot is not supported.",
+        "evidence": [
+          {
+            "label": "Matched on Product Family",
+            "value": "Cisco 4000 Series Integrated Services Routers"
+          },
+          {
+            "label": "Matched on Product ID",
+            "value": null
+          }
+        ],
+        "recommendation": "Secure Boot (PQC Chain of Trust) is not supported. Hardware refresh required for compliance.",
+        "suggested_actions": {
+          "heading": "Hardware Refresh Guidance",
+          "recommended_platform": "Cisco 8000 Series Secure Router"
+        }
+      },
+      {
+        "screen_id": "scr-qr-asset-readiness",
+        "source": "VA screenshot (v1.3.0)",
+        "breadcrumb": "Quantum Readiness Assessment > Evaluation: Encryption Method Swapping",
+        "badge": "Didn't pass",
+        "subtitle": "Quantum Readiness: Encryption Method Swapping",
+        "evaluated_on": "Oct 7, 2026, 1:24 PM",
+        "tabs": [
+          "Result",
+          "Asset and Rule Information"
+        ],
+        "finding": "Efficient Encryption Method Swapping is not supported. Hardware refresh is required.",
+        "evidence": [
+          {
+            "label": "Matched on Software Type",
+            "value": "IOS XR"
+          },
+          {
+            "label": "Matched on Product Family",
+            "value": "Cisco ASR 9000 Series Aggregation Services Routers"
+          },
+          {
+            "label": "Matched on Product ID",
+            "value": "ASR-9906"
+          }
+        ],
+        "asset_and_rule_information": {
+          "product_type": "Routers",
+          "support_tier": "Signature",
+          "rule_severity": "High",
+          "rule_category": "Crypto Agility"
+        }
+      }
+    ]
+  },
+  "assets_overview_docs_example": {
+    "screen_id": "scr-assets-overview",
+    "source": "Docs screenshot (Oct 2026; separate demo dataset)",
+    "inventory": {
+      "hardware_assets": 29189,
+      "total_hardware_items": 61504
+    },
+    "covered_assets": {
+      "count": 2484,
+      "pct": 9
+    },
+    "uncovered_assets": {
+      "count": 26705,
+      "pct": 91
+    },
+    "assets_covered_by_service_contracts": {
+      "Basic": 20,
+      "Standard": 1131,
+      "Signature": 628,
+      "No support": 27410
+    },
+    "ldos_outlook": {
+      "Past milestone": 1802,
+      "Within 12 months": 445,
+      "Within 12-24 mon…": 38,
+      "Within 24-36 mon…": 2909
+    },
+    "with_telemetry": {
+      "count": 27778,
+      "pct": 95
+    },
+    "without_telemetry": {
+      "count": 1411,
+      "pct": 5
+    },
+    "critical_or_high_security_advisories": {
+      "pct": 1,
+      "affected": 369,
+      "of_telemetry_assets": 27778
+    },
+    "assets_by_importance": {
+      "evaluable": 306,
+      "Low": 24,
+      "Medium": 2,
+      "High": 5,
+      "Critical": 275
+    },
+    "top_5_asset_roles": {
+      "Core": 173,
+      "Access": 96,
+      "Wireless LAN con…": 28,
+      "DC access": 4,
+      "Catalyst SD-WAN …": 3
+    },
+    "inventory_page": {
+      "results": 61345,
+      "insights_message": "To receive insights, filter your selection to 25,000 Physical Assets or fewer."
+    }
+  },
+  "hardware_planning_docs_example": {
+    "screen_id": "scr-dashboards-hardware-planning",
+    "source": "Docs screenshot (Oct 2026)",
+    "hardware_assets": 29135,
+    "total_hardware_items": 61417,
+    "with_telemetry": {
+      "count": 27730,
+      "pct": 95
+    },
+    "without_telemetry": {
+      "count": 1405,
+      "pct": 5
+    },
+    "support_coverage_pct": {
+      "Covered by s…": 8.4,
+      "Not covered": 91.6
+    },
+    "ldos_outlook": {
+      "Past milestone": 1798,
+      "Within 12 months": 444,
+      "Within 12-24 mon…": 38,
+      "Within 24-36 mon…": 2906
+    },
+    "top_5_product_families_past_ldos": {
+      "Cisco UCS C-Seri…": 1009,
+      "Cisco Desk Serie…": 546,
+      "Cisco Nexus 9000…": 123,
+      "Policy and Autom…": 37,
+      "Cisco Nexus 2000…": 33
+    }
+  },
+  "reports_docs_example": {
+    "screen_id": "scr-reports-your-reports",
+    "saved_reports": [
+      {
+        "report_name": "Non-PHONE Chassis Asset…",
+        "description": "Analysis of 35 assets past Last Dat…",
+        "created": "Apr 24, 2026, 8:17 PM",
+        "created_from": "Home (AI Assistant)"
+      }
+    ]
+  },
+  "prompt_library_docs_example": {
+    "screen_id": "scr-ai-prompt-library",
+    "cards": [
+      {
+        "title": "Associate service contracts to my Cisco.com user profile",
+        "new": true
+      },
+      {
+        "title": "Associate contracts to my Cisco.com user profile",
+        "new": true
+      },
+      {
+        "title": "Add contracts to my Cisco.com user profile",
+        "new": true
+      },
+      {
+        "title": "Help me return the defective product for RMA.",
+        "new": true
+      },
+      {
+        "title": "Check the status of my RMA.",
+        "new": true
+      },
+      {
+        "title": "My device won't turn on. Process RMA.",
+        "new": true
+      },
+      {
+        "title": "Modify an Existing RMA.",
+        "new": true
+      },
+      {
+        "title": "Create an RMA.",
+        "new": true
+      },
+      {
+        "title": "Which Cisco product families have the most deviations from configuration best practices?",
+        "new": false
+      },
+      {
+        "title": "What are recommended baseline hardening settings for Cisco devices?",
+        "new": false
+      },
+      {
+        "title": "Show breakdown of critical and high severity configuration deviations by asset criticality",
+        "new": false
+      },
+      {
+        "title": "Show breakdown of configuration best practice rules deviations by severity, category, and software type",
+        "new": false
+      }
+    ],
+    "topics": [
+      "Assessments - Configuration",
+      "Assessments - Security Advisories",
+      "Assessments - Security Hardening",
+      "Assessments - Certificates",
+      "Assessments - Priority Bugs",
+      "Assessments - Quantum",
+      "Assessments - Software Conformance",
+      "Assets",
+      "Cases",
+      "General",
+      "Cisco IQ",
+      "RMA",
+      "Troubleshooting",
+      "Validation"
+    ]
+  },
+  "support": {
+    "screen_ids": [
+      "scr-support-cases",
+      "scr-support-case-detail"
+    ],
+    "default_filter": {
+      "Case State": "Open"
+    },
+    "cases": [
+      {
+        "case_number": "SYN-000001",
+        "case_title": "Switch reload after upgrade",
+        "severity": "S3",
+        "case_state": "Open",
+        "asset_serial": "SIMDEMONC62"
+      },
+      {
+        "case_number": "SYN-000002",
+        "case_title": "Power supply failure",
+        "severity": "S2",
+        "case_state": "Open",
+        "asset_serial": null
+      },
+      {
+        "case_number": "SYN-000003",
+        "case_title": "Interface CRC errors",
+        "severity": "S4",
+        "case_state": "Closed",
+        "asset_serial": null
+      }
+    ],
+    "case_detail_tabs": [
+      "Summary",
+      "Notes",
+      "Files",
+      "Associated bugs",
+      "Associated RMAs"
+    ]
+  },
+  "virtual_appliance_v1_3_0_example": {
+    "source": "VA screenshots (Oct 2026)",
+    "assessments_overview": {
+      "security_advisories": {
+        "Critical": 4,
+        "High": 53
+      },
+      "security_hardening": {
+        "High": 12,
+        "Medium": 55,
+        "Low": 15
+      },
+      "quantum_safe_migration_progress": {
+        "standard": "CNSA 2.0 - NSA /CNSS",
+        "quantum_ready": 0,
+        "total": 78,
+        "target_caption": "by Dec 31, 2030"
+      },
+      "quantum_safe_pillars": {
+        "Quantum Safe Communications": [
+          0,
+          78
+        ],
+        "Quantum Safe Products": [
+          0,
+          78
+        ],
+        "Crypto Agility": [
+          32,
+          78
+        ]
+      },
+      "infrastructure_summary_pct": {
+        "Hardware refresh required": 87,
+        "Not eligible": 8,
+        "To be determined": 5
+      },
+      "configuration": {
+        "High": 27,
+        "Medium": 201,
+        "Low": 115,
+        "Informational": 3
+      },
+      "field_notices": {
+        "Critical": 2,
+        "High": 2,
+        "Medium": 3,
+        "No severity": 13
+      },
+      "certificate_expiration_outlook": {
+        "Expires in 180+ …": 3
+      }
+    },
+    "quantum_readiness_assessment": {
+      "status_pill": "Active",
+      "execution_outcome_for": "Oct 16, 2026, 02:47 AM",
+      "Rule evaluations": 8,
+      "Entitled assets": 2235,
+      "unable_to_evaluate_per_rule": 329
+    }
+  }
+}

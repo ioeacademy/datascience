@@ -1,0 +1,343 @@
+{
+ "package": "cisco_iq_knowledge_package",
+ "as_of": "2026-11-28",
+ "subject": "Cisco IQ GUI and functionality (latest version), incl. Quantum Readiness assessment",
+ "entry_points": [
+  "AGENTS.md",
+  "00_README.md",
+  "01_Cisco_IQ_GUI_and_Functionality_Guide.md"
+ ],
+ "file_count": 55,
+ "files": [
+  {
+   "path": "00_README.md",
+   "bytes": 8633,
+   "sha256": "17874323e008e32cdd1759db8d6f544249289cc51cb7f5750689e0cedfce0112",
+   "description": "Package index: purpose, how to read, folder tree, evidence-tag legend, top facts"
+  },
+  {
+   "path": "01_Cisco_IQ_GUI_and_Functionality_Guide.md",
+   "bytes": 123288,
+   "sha256": "b3ae8bbfd59033f94afe9b7f97a3c6c3bd9d2a57d04cda6b60502a38416aa31e",
+   "description": "Master spec: product context, global shell, every screen, common controls, Quantum Readiness reference, timeline, contradictions, gaps, sources"
+  },
+  {
+   "path": "AGENTS.md",
+   "bytes": 2504,
+   "sha256": "d6426de286c87bca87de03d6f582c22740d4de37e2202926afe4670afb9c4536",
+   "description": "Entry point and rules for AI agents using this package"
+  },
+  {
+   "path": "data/glossary.md",
+   "bytes": 10784,
+   "sha256": "facbc21fbb576eba9879c416c4aeeb5ef8cdef6bc75a6b5d29e054c309bfb8e2",
+   "description": "Terminology"
+  },
+  {
+   "path": "data/navigation_map.json",
+   "bytes": 28792,
+   "sha256": "dbf2062a5ac478708c0ff197de5e0ed6d482f19cadd1ff0b4fa1c4f45da83be4",
+   "description": "App navigation tree with screen_id, URL paths, evidence"
+  },
+  {
+   "path": "data/pqc_rules_catalog.csv",
+   "bytes": 11104,
+   "sha256": "ee9d7f7403ee3cfb3bd73593a57c877ab9fce08b0c35bf1df516f9349305714f",
+   "description": "Quantum Readiness rule catalog (rule_id key)"
+  },
+  {
+   "path": "data/screen_inventory.csv",
+   "bytes": 28790,
+   "sha256": "c80589c7332a394e63df7dcdf34f89728b5d0547945ef15ccc8937ef2aa198d7",
+   "description": "One row per screen (screen_id key)"
+  },
+  {
+   "path": "data/simulator_seed_data.json",
+   "bytes": 30840,
+   "sha256": "f44edf004ecdd3092e2066f8e49b385557865629712437e138e17b6f22525a11",
+   "description": "Values observed in the product; invented fillers disclosed under _synthetic"
+  },
+  {
+   "path": "exports/Cisco_IQ_GUI_and_Functionality_Guide.html",
+   "bytes": 10798753,
+   "sha256": "36781d200a46a58646507a7d97d4f72ade06eea600ba93823564a452c407c28d",
+   "description": "Self-contained HTML of the master guide (images embedded)"
+  },
+  {
+   "path": "exports/Cisco_IQ_GUI_and_Functionality_Guide.pdf",
+   "bytes": 12044927,
+   "sha256": "b2235b6b78855f111d7dc47c7f1604e0c7b4636e213bcbfcc5fbdbe4fcd38f27",
+   "description": "PDF of the master guide"
+  },
+  {
+   "path": "screenshots/cisco_live_demo/01_launchpad_home.jpg",
+   "bytes": 66986,
+   "sha256": "bcfe8ced93eebb6464dceab751fd03e966b1dc860eecf8c53b8a0e634f7b55ac",
+   "description": "Screenshot from Nov 2026 Cisco Live demo (latest GUI)"
+  },
+  {
+   "path": "screenshots/cisco_live_demo/02_home_menu_open.jpg",
+   "bytes": 63731,
+   "sha256": "07029719b77cf029c4271805f2c328da7e0034b545e8cbe31724a63efdee1732",
+   "description": "Screenshot from Nov 2026 Cisco Live demo (latest GUI)"
+  },
+  {
+   "path": "screenshots/cisco_live_demo/03_assessments_overview_summary_tab.jpg",
+   "bytes": 64136,
+   "sha256": "bccdd251a47565a9bbb6de87a04ca153142b3bd3fc70a01c6ba04bf38e4a37ee",
+   "description": "Screenshot from Nov 2026 Cisco Live demo (latest GUI)"
+  },
+  {
+   "path": "screenshots/cisco_live_demo/04_findings_by_asset_table.jpg",
+   "bytes": 98333,
+   "sha256": "b9214f1de202dfb6a3dfd5271ced189731f0897fffd60f30ea1e2692aa86a52d",
+   "description": "Screenshot from Nov 2026 Cisco Live demo (latest GUI)"
+  },
+  {
+   "path": "screenshots/cisco_live_demo/05_asset_evaluation_summary_more_menu.jpg",
+   "bytes": 83960,
+   "sha256": "44089f87237bc056c559c4bd68c04cf13ebdcf6efd9a36fbfae308511ef7a962",
+   "description": "Screenshot from Nov 2026 Cisco Live demo (latest GUI)"
+  },
+  {
+   "path": "screenshots/cisco_live_demo/06_asset_quantum_readiness_summary.jpg",
+   "bytes": 82058,
+   "sha256": "5b29ac15787885108f67a2ca283696720964553a9ac095e087c70e669788ba27",
+   "description": "Screenshot from Nov 2026 Cisco Live demo (latest GUI)"
+  },
+  {
+   "path": "screenshots/cisco_live_demo/06a_asset_quantum_readiness_tab_top.jpg",
+   "bytes": 71439,
+   "sha256": "2f51b6d3524a898ef43ee4ce13a9c4496972e2eb415c4a00d9a90bc7da370f35",
+   "description": "Screenshot from Nov 2026 Cisco Live demo (latest GUI)"
+  },
+  {
+   "path": "screenshots/cisco_live_demo/07_asset_results_by_rule.jpg",
+   "bytes": 93413,
+   "sha256": "3fc3d6b650cca0bee72c76475168e53dfb31e20cd98100e2b2fd56c1474186f0",
+   "description": "Screenshot from Nov 2026 Cisco Live demo (latest GUI)"
+  },
+  {
+   "path": "screenshots/cisco_live_demo/08_overview_quantum_infra_summary_pie_hw_refresh.jpg",
+   "bytes": 62178,
+   "sha256": "694c5d84a93dd344504eaec4b2f577f73921818e9874f4fdfad0761ee68f1f49",
+   "description": "Screenshot from Nov 2026 Cisco Live demo (latest GUI)"
+  },
+  {
+   "path": "screenshots/cisco_live_demo/09_overview_quantum_pie_feature_activation.jpg",
+   "bytes": 61396,
+   "sha256": "7f5be79aa8922d5e81a456e0e2ec8cf6d43c6e20bd62177acb0800c7c565b63e",
+   "description": "Screenshot from Nov 2026 Cisco Live demo (latest GUI)"
+  },
+  {
+   "path": "screenshots/cisco_live_demo/10_overview_quantum_pillar_counts_pie_quantum_safe.jpg",
+   "bytes": 61436,
+   "sha256": "fcfaf4200a8cc2bc2dce7dca9ac68531add2b4e1fbe506f6f365fed2f9780c12",
+   "description": "Screenshot from Nov 2026 Cisco Live demo (latest GUI)"
+  },
+  {
+   "path": "screenshots/cisco_live_demo/11_overview_quantum_migration_roadmap_pillars.jpg",
+   "bytes": 94113,
+   "sha256": "933b5c057459b7f56f06cd8a0b8bca200c326ab9e50bb8410e2762b9ef95b425",
+   "description": "Screenshot from Nov 2026 Cisco Live demo (latest GUI)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/ai-assistant-icon.png",
+   "bytes": 6414,
+   "sha256": "dff399c7305901bbc3013bcf215ed0c44277c0a13787667693f0af066a8cb2f7",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/assessments-overview.png",
+   "bytes": 934597,
+   "sha256": "6d17357d97b3ed705cc9ae8588f92af63dd98287f61490236261303fa8fbf756",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/asset-and-rule-information.png",
+   "bytes": 223159,
+   "sha256": "d265c71b925d8c07df379f1941d9ca16416464f2100cf85743061c354f926d04",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/asset-finding-details-for-quantum-readiness.png",
+   "bytes": 260362,
+   "sha256": "a305c9c4cd90452122d01f0b49b1557451f5e1c497138613522c2ed249700d0b",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/asset-findings.png",
+   "bytes": 309693,
+   "sha256": "d0f15cc5ccf6a09d460dc749a864b90b96eb6de1f281c9a772d687d98a22beb1",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/assets-overview.png",
+   "bytes": 801943,
+   "sha256": "956266edb161d6f14df92c44f4c7a7fd198eff8e63a9c3bb59f85069f2605d56",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/embedded-ai-assistant.png",
+   "bytes": 125979,
+   "sha256": "2851e253aabc6ace184dcec16b2ead03d56aa44d1f20fe878cd6b02c28214d2b",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/future-proof-your-infrastructure.png",
+   "bytes": 118120,
+   "sha256": "c03c2ca34c6b16aa090f643df1bef1dce904994dbbc18063be319af54dd5b1ee",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/hardware-planning-dashboard.png",
+   "bytes": 867792,
+   "sha256": "b5f4beeb891b7ea822e4f4796a5ed24402bbbc33ceb4e6100fc35fd4cbbe545c",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/inventory.png",
+   "bytes": 348363,
+   "sha256": "2f53517528ea971c7aa39dc10ea1250de3ff6a7d91f8877c88322cc492e31706",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/landing-page.png",
+   "bytes": 86962,
+   "sha256": "4807351ff67775a17ab4b5768e359401f834090f797e0278b178356bc622879f",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/prompt-library.png",
+   "bytes": 132058,
+   "sha256": "64a6aae096ba4c8885798bedb380755ab27e580966f722866d3ac10f50a33d88",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/quantum-readiness.png",
+   "bytes": 481031,
+   "sha256": "7e2c200a60b04b49c2b18047f3d29cf185275dd2e5097b6a658569920590ae20",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/reports.png",
+   "bytes": 124537,
+   "sha256": "9dc7b33885bc93e06f1739633ffa3d5d549b80708d0c7af2e61c0d2d6c45d1a2",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/resilient-infrastructure-playbook.png",
+   "bytes": 124898,
+   "sha256": "f2e10f9c7d57176cbfdc279725ffd86465ef1438691cb5894ac191a4cb1854d4",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/rule-evaluation-details-for-quantum-readiness.png",
+   "bytes": 260288,
+   "sha256": "08939de9974acc33d0083a065b78d5bf940e431f03600a7d30ce888a17673ce5",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_saas/security-hardening.png",
+   "bytes": 350103,
+   "sha256": "71c0f22847b4fa489fa1ab762682d00aa4683007e254d4f2f47e54d82af34d90",
+   "description": "Screenshot from iq.cisco.com SaaS docs (Oct 2026)"
+  },
+  {
+   "path": "screenshots/official_docs_virtual_appliance/va-assessments-overview.png",
+   "bytes": 570430,
+   "sha256": "bf19c5439c8133f908036ff1188410d2155ad8b574273e6b4e5926102284e164",
+   "description": "Screenshot from Virtual Appliance v1.3.0 Operations Guide"
+  },
+  {
+   "path": "screenshots/official_docs_virtual_appliance/va-idp-home-page.png",
+   "bytes": 24496,
+   "sha256": "f956a0a068b43b07359a6340a3c38f55038eb2c2f781cd9132e1a5b0869a4c1d",
+   "description": "Screenshot from Virtual Appliance v1.3.0 Operations Guide"
+  },
+  {
+   "path": "screenshots/official_docs_virtual_appliance/va-main-menu.png",
+   "bytes": 119581,
+   "sha256": "8a2fb5ad6eabff92f534ee0267f301be00641a9ef7ef7a9ab0e36193b6f26713",
+   "description": "Screenshot from Virtual Appliance v1.3.0 Operations Guide"
+  },
+  {
+   "path": "screenshots/official_docs_virtual_appliance/va-quantum-readiness-assessment.png",
+   "bytes": 135366,
+   "sha256": "dc2b61a1def0e2d252173947064f7f50b88df607fc05a9b4010cc6bb40dbeb90",
+   "description": "Screenshot from Virtual Appliance v1.3.0 Operations Guide"
+  },
+  {
+   "path": "screenshots/official_docs_virtual_appliance/va-quantum-readiness-asset-and-rule-info.png",
+   "bytes": 142155,
+   "sha256": "f1888fc21b93fbff1e409a4784e7e18f705b1112a0b98c10e9d6ae33d39e358e",
+   "description": "Screenshot from Virtual Appliance v1.3.0 Operations Guide"
+  },
+  {
+   "path": "screenshots/official_docs_virtual_appliance/va-quantum-readiness-asset-details.png",
+   "bytes": 99501,
+   "sha256": "aa0cdde23902a0dc794ae638b23e8465b17628c4ca9856594cc15c05d0ce48b7",
+   "description": "Screenshot from Virtual Appliance v1.3.0 Operations Guide"
+  },
+  {
+   "path": "screenshots/official_docs_virtual_appliance/va-quantum-readiness-rule-details.png",
+   "bytes": 167958,
+   "sha256": "f0da5432c84332d63f874c59bb9dbf92f2ffc412b232d27d5527d75fba65966c",
+   "description": "Screenshot from Virtual Appliance v1.3.0 Operations Guide"
+  },
+  {
+   "path": "screenshots/official_docs_virtual_appliance/va-quantum-readiness-rule-filtering.png",
+   "bytes": 251878,
+   "sha256": "10269c8872c7ce71b0faa2c5d0e1b44346cee3fc51a778a556cf4d6475071f03",
+   "description": "Screenshot from Virtual Appliance v1.3.0 Operations Guide"
+  },
+  {
+   "path": "sources/demo_extraction/cisco_live_demo_extraction.md",
+   "bytes": 19930,
+   "sha256": "0005644ff6ec1731dcada2147d75f8336dac90486e187622a02629edd9e7b809",
+   "description": "Screen-by-screen extraction of the Nov 2026 Cisco Live demo video"
+  },
+  {
+   "path": "sources/research_notes/official_gui_docs.md",
+   "bytes": 54030,
+   "sha256": "700c4cb9796b5428100ff9bae1e78c6a0b04ec0678a59a03fb0cf5b2bbfe1414",
+   "description": "Raw research notes with citations"
+  },
+  {
+   "path": "sources/research_notes/platform_architecture_context.md",
+   "bytes": 49755,
+   "sha256": "ae36b74f8209816376917bc67472fb2dc91707e30db683befa72a5e635801f55",
+   "description": "Raw research notes with citations"
+  },
+  {
+   "path": "sources/research_notes/pqc_assessment_functionality.md",
+   "bytes": 26922,
+   "sha256": "a2729e222cc842a1ebc55f7fb0aa9626ce70a8b8dac499bc95ce01dd0a71e13f",
+   "description": "Raw research notes with citations"
+  },
+  {
+   "path": "sources/research_notes/screenshots_and_pqc_rules.md",
+   "bytes": 36303,
+   "sha256": "59f8b52d6bc598d5142f4f7b148efc7a7353167d6f33e06d9bec9938cd1b3a43",
+   "description": "Raw research notes with citations"
+  },
+  {
+   "path": "sources/research_notes/unofficial_blogs_community.md",
+   "bytes": 31912,
+   "sha256": "84ef59fbf8825f75c07d4448d1517f22bd76f8c83398b31130b49df6d52de311",
+   "description": "Raw research notes with citations"
+  },
+  {
+   "path": "sources/research_notes/videos_and_demos.md",
+   "bytes": 30999,
+   "sha256": "a861ef2eddacb689991445afb6c04489f93b40c98aca0047200bd023aa618963",
+   "description": "Raw research notes with citations"
+  },
+  {
+   "path": "sources/research_report_docs_based.md",
+   "bytes": 78276,
+   "sha256": "38383dcd8e465860a9dcc00366d20de6ea61235fb30a252128b227609aeaef86",
+   "description": "Research report (docs, videos, blogs), Nov 2026"
+  }
+ ]
+}
