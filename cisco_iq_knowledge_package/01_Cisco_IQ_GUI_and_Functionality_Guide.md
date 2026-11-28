@@ -1,7 +1,7 @@
 # Cisco IQ: GUI and Functionality Guide (with Quantum Readiness / PQC Assessment reference)
 
 **Information as of:** 2026-11-28  ·  **Scope:** Cisco IQ SaaS (iq.cisco.com), Cisco IQ Virtual Appliance (VA) v1.3.0, and the Quantum Readiness (post-quantum cryptography) assessment.
-**Audience:** builders of a "Cisco IQ Simulator" (UI mock) and anyone who needs an accurate picture of the product.
+**Audience:** developers building a simulator identical to the latest Cisco IQ (Nov 2026), and anyone who needs an accurate picture of the product. This guide describes only what Cisco IQ does and shows; it proposes nothing.
 **Built from:** the files in `sources/` and `screenshots/` of this package only. No new research was done for this guide.
 
 ## Evidence tags used throughout
@@ -18,7 +18,12 @@
 
 **Stable IDs.** Every distinct screen has a kebab-case screen ID (e.g. `scr-assessments-overview-quantum`) shown in its heading; the same IDs are the `id` column of `data/screen_inventory.csv` and the `screen_id` field of `data/navigation_map.json`. Quantum Readiness rules have rule IDs (e.g. `qr-secure-boot`) matching `data/pqc_rules_catalog.csv`.
 
-**Precedence rule.** For GUI appearance and labels, **[Demo Nov-2026] prevails** over docs screenshots (Oct 2026), which prevail over doc text, then video transcripts, then secondary sources. Where the demo tenant may be running a non-standard build (seeded lab data dated Apr 21, 2026; modules shown "(Not running)"; an extra "Automated Validation Framework" module), this guide flags the uncertainty.
+**Spec rule: latest version wins.** This guide describes Cisco IQ as it is in its latest observed version (Nov 2026).
+- GUI appearance and labels: the **[Demo Nov-2026]** recording is the spec. Capabilities: the latest release notes (Nov 2026) are the spec.
+- Where no Nov-2026 visual exists for a screen, the most recent official screenshot (Oct 2026) is given as the **last documented state**, and its Nov-2026 appearance is listed as a gap.
+- Older variants that the Nov-2026 evidence replaced appear only in short **"Superseded (older-version notes)"** items. They are not alternatives.
+- Nothing here is a proposal: unknown items are listed as gaps (§9), not filled in. **[Inferred]** marks reasoning about observed data, never invented features.
+- The demo tenant uses seeded data (results dated Apr 21, 2026). Its numbers are examples, not product constants.
 
 ---
 
@@ -48,15 +53,15 @@
 | Announced | Nov 4, 2025, Cisco Partner Summit | [Docs text] [Secondary] |
 | First dated release notes | Apr 23, 2026 (Fierce reports platform GA Apr 24, 2026) | [Docs text] [Secondary] |
 | Deployment modes | SaaS (+ on-prem Cisco IQ Link collector VM); On-Prem Air-Gapped Virtual Appliance (since Jul 2026); On-Prem Tethered; APIs (GA Oct 2026) | [Docs text] |
-| Main modules | Assets, Assessments, Support (+ System Settings for admins). Home area: Launchpad, Dashboards, Playbooks, Reports, Data Lens (beta). AI Assistant everywhere. Demo also shows "Automated Validation Framework". | [Docs text] [Demo Nov-2026] |
-| Look | Dark navy-to-magenta/purple gradient, translucent rounded cards, thin top bar, per-module left rail with module switcher, "Ask AI" button, Feedback control | [Docs screenshot] [Demo Nov-2026] |
-| AI | "AI Assistant" (full-screen chat, Prompt Library, threads), "Ask AI" contextual entry, AI "Insights" banners with "Full Analysis", Signature-only "Deep Insights". Assessments themselves are deterministic, not LLM-based. | [Docs text] [Docs screenshot] |
-| Quantum Readiness | In the Assessments module. Rail label "Quantum Safe Infrastructure" (docs) / "Quantum-Safe Infrastructure" (demo); page title "Quantum Readiness Assessment". Shipped Jul 2026 (SaaS), VA v1.3.0 Oct 2026. | [Docs screenshot] [Demo Nov-2026] [Docs text] |
-| PQC pillars | Docs: Quantum Safe Communications / Quantum Safe Products / Crypto Agility. Demo: Secure communication / Secure platform(s) / Crypto agility. | [Docs screenshot] [Demo Nov-2026] |
-| PQC rules | Oct 2026 docs: **8 rules** (Secure Boot, SSH, TLS, IPsec RFC 9370, Encryption Method Swapping, Wireless, SD-WAN, MACsec). Nov 2026 demo: **16 rules per asset**, plane-based names (e.g., "Management Plane: TLS", "Data Plane: Layer 2: WiFi"), plus Secure boot and Secure Storage. | [VA screenshot] [Demo Nov-2026] |
+| Main modules | Home menu: Home; Applications: Assets, Support, Assessments, Automated Validation Framework; System: System Settings (admins). Home rail: Launchpad, Dashboards, Cisco Support Tiers. Also Playbooks, Reports, Data Lens (beta) per docs. | [Demo Nov-2026] [Docs text] |
+| Look | Dark navy-to-magenta/purple gradient, translucent rounded cards, thin top bar (bell with badge, help, profile), per-module left rail with module switcher, "Ask AI" button, right-edge "Feedback" tab | [Demo Nov-2026] |
+| AI | "AI Assistant" (full-screen chat, Prompt library, threads), "Ask AI" contextual entry, AI "Insights" banners with "Full Analysis", Signature-only "Deep Insights". Assessments themselves are deterministic, not LLM-based. | [Docs text] [Docs screenshot] [Demo Nov-2026] |
+| Quantum Readiness | In the Assessments module. Rail label **"Quantum-Safe Infrastructure"**; Overview tab **"Quantum"**; asset tab **"Quantum Readiness"**; assessment page title "Quantum Readiness Assessment". Shipped Jul 2026 (SaaS), VA v1.3.0 Oct 2026. | [Demo Nov-2026] [Docs screenshot] [Docs text] |
+| PQC pillars | **Secure communication / Secure platform** (asset view; "Secure platforms" on the fleet view) **/ Crypto agility** | [Demo Nov-2026] |
+| PQC rules | **16 rules per asset**, named by network plane (e.g., "Management Plane: TLS", "Control Plane: Device-to-Device Authentication", "Data Plane: Layer 2: WiFi") plus "Secure boot" and "Secure Storage"; 7 names observed, 9 unknown. (Superseded: 8-rule model of Oct 2026.) | [Demo Nov-2026] [VA screenshot] |
 | PQC eligibility | Standard or Signature tier + Cisco IQ Link CLI telemetry + supported OS (IOS-XE, IOS-XR, NX-OS, NX-OS ACI, ASA, FTD; plus Catalyst/SD-WAN Edge per product list) | [Docs screenshot] [Docs text] |
-| PQC benchmark | Standard selector; only **CNSA 2.0** confirmed on screen ("CNSA 2.0 - NSA /CNSS" in docs; flag + "CNSA 2.0" in demo). Target 2030. | [Docs screenshot] [Demo Nov-2026] |
-| PQC remediation buckets (fleet pie) | Demo: Hardware refresh required / Software upgrade required / Feature activation required / Quantum safe. Docs: Hardware refresh required / To be determined / Not eligible. | [Demo Nov-2026] [Docs screenshot] |
+| PQC benchmark | Standard selector **🇺🇸 "CNSA 2.0 ▾"**; only CNSA 2.0 confirmed. Milestones 25% by Jan 2027 → 100% by Jan 2030. | [Demo Nov-2026] |
+| PQC remediation buckets (fleet pie) | **Hardware refresh required / Software upgrade required / Feature activation required / Quantum safe** | [Demo Nov-2026] |
 | Running an assessment | No "Run" button in the UI. Evaluations happen during telemetry processing (IQ Link collection every 24 h or more); API can run point-in-time analyses. | [Docs text] |
 
 ---
@@ -151,55 +156,55 @@ Region fixed at account creation (Account Details shows "Data storage region"). 
 
 | Element | Description | Evidence |
 |---|---|---|
-| Background | Dark navy/black with purple-blue to magenta radial gradient | [Docs screenshot] [Demo Nov-2026] |
+| Background | Dark navy/black with purple-blue to magenta radial gradient | [Demo Nov-2026] [Docs screenshot] |
 | Cards | Translucent dark panels, rounded corners, thin light border | same |
-| Active rail item | Filled indigo/violet rounded pill | [Demo Nov-2026] [VA screenshot] |
-| Links | Light blue ("View details", "Open in Assets", rule names) | same |
-| Primary buttons | Filled blue (e.g., "Add identity provider"); secondary = outlined blue ("Ask AI", "Customize", "Saved Filters ▾", "Download SP metadata") | [Docs screenshot] [VA screenshot] |
-| Severity glyphs | Critical: red hexagon with × (docs) / red dot + "Critical" (demo). High: orange diamond with "!". Low: blue circle with dash. | [Docs screenshot] [Demo Nov-2026] |
-| Result glyphs | Passed: blue check. Did not pass: red ×/hexagon pill. Inconclusive: yellow/amber warning triangle. Not applicable: grey ⊘. Quantum ready (with future software release): teal half-filled circle. | [Docs screenshot] [VA screenshot] [Demo Nov-2026] |
-| Colour semantics | Red = not ready / didn't pass / hardware refresh; amber = inconclusive; blue = passed; grey = not eligible / N/A; pillar "ready" bar = yellow (Oct-2026 docs) or teal (Nov-2026 demo) | [Inferred] from screenshots |
-| Charts | Vertical bar charts with gradient fills (teal, blue-to-violet, magenta), value labels on bars, dotted gridlines; pies with leader-line labels and % chips; hover tooltip with swatch + label + % | [Docs screenshot] [Demo Nov-2026] |
-| Theme toggle | None observed (dark only) | [Inferred] |
+| Active rail item | Filled indigo/violet rounded pill | [Demo Nov-2026] |
+| Links | Light blue ("View details", "Open in Assets", "View full asset details", rule names) | [Demo Nov-2026] [Docs screenshot] |
+| Buttons | Outlined (e.g., "Ask AI", "Export", "Customize", "Saved Filters ▾"); filled blue primary (e.g., "Add identity provider" on VA) | [Demo Nov-2026] [Docs screenshot] [VA screenshot] |
+| Severity glyphs | Critical: red dot + "Critical" (asset rule table). Last documented on assessment/rule pages: red hexagon with × (Critical), orange diamond with "!" (High), blue circle with dash (Low). | [Demo Nov-2026] [Docs screenshot] |
+| Result / status glyphs | Passed / Quantum ready: blue ✔. Did not pass / Not quantum ready: red ✖ (filled red pill "✖ Did not pass"). Inconclusive: yellow ⚠. Not applicable: grey ⊘. Quantum ready (with future software release): teal half-filled circle ◐. Module not running: ⊘. | [Demo Nov-2026] |
+| Pillar bars | Two-colour bar, teal = "Ready", red = "Not ready" | [Demo Nov-2026] |
+| Tier pills | Outlined: "Signature" magenta/pink; "Standard" blue-violet | [Demo Nov-2026] [Docs screenshot] |
+| Charts | Gradient-filled bars with value labels and dotted gridlines; pies with outside labels and % chips; hover tooltip = colour swatch + label + % | [Demo Nov-2026] [Docs screenshot] |
+| Theme | Dark only; no theme toggle observed | [Demo Nov-2026] |
+
+**Superseded (older-version notes):** Oct-2026 pillar bars were yellow ("Quantum-ready") / red ("Not quantum-ready / undetermined") [Docs screenshot].
 
 ### 3.2 Top bar (global, thin, full width)
 
-Left: **"cisco IQ"** logo. Right side, in order:
+Left: **"cisco IQ"** logo. Right, in order [Demo Nov-2026]:
+1. **Notifications bell** with red count badge (e.g., "1").
+2. **Help "?"**.
+3. Vertical divider.
+4. **Person icon + user name (line 1) over account name (line 2, truncated, e.g., "Cisco IQ External…") + chevron** → profile/account menu.
 
-| Docs (SaaS, Oct 2026) | Demo (Nov 2026) | VA v1.3.0 |
-|---|---|---|
-| AI Assistant icon (teal/blue IQ ring) | (no AI icon) | AI icon |
-| Notifications bell (in landing-page crop; absent in `ai-assistant-icon.png` crop) | **Bell with red count badge "1"** | (no bell) |
-| Help "?" | Help "?" | "?" |
-| divider | divider | divider |
-| Person icon + user name + chevron | Person icon + **user name over account name** ("Cisco IQ External…", truncated) + chevron | Person icon + name + chevron |
+No AI icon and **no global search box** [Demo Nov-2026]. AI is reached through "Ask AI" buttons (§3.4).
 
-**No global search box** in any build [Docs screenshot] [Demo Nov-2026].
+**Superseded (older-version notes):** the Oct-2026 docs header had an AI Assistant ring icon left of the bell, and a single-line name [Docs screenshot]. The VA v1.3.0 header has AI icon, "?", profile and no bell [VA screenshot] (VA is a separate deployment; see §4.13).
 
-![Top-right icons: AI Assistant ring, Help, profile](screenshots/official_docs_saas/ai-assistant-icon.png)
-*Top-bar right side in the docs: AI Assistant ring icon, Help "?", divider, profile with chevron. [Docs screenshot]*
+![Top-right icons (Oct 2026 docs crop)](screenshots/official_docs_saas/ai-assistant-icon.png)
+*Superseded variant of the top-bar right side (AI ring icon, Help, profile). [Docs screenshot]*
 
 #### Help menu `scr-help-menu`, Profile menu `scr-profile-menu`, Notifications `scr-notifications-panel`
 
-**Help menu ("?")** [Docs text] [Video transcript]: "Open a case" > "Cisco IQ Issue" / "Asset Issue"; "Report an Issue" (Jul 2026; form fields Affected product, Issue type, Issue description, Preferred contact method, Include recipients); Getting Started guide; learning videos; Supported Product List; Offer Disclosure; AI Transparency technical note; Release notes / What's New. Exact item order not documented.
+**Help menu ("?")** [Docs text] [Video transcript]: "Open a case" > "Cisco IQ Issue" / "Asset Issue"; "Report an Issue" (form fields Affected product, Issue type, Issue description, Preferred contact method, Include recipients); Getting Started guide; learning videos; Supported Product List; Offer Disclosure; AI Transparency technical note; release notes / What's New. Exact item order not documented (gap).
 
-**Profile menu** [Docs text]: **User Settings** (tabs **Personal Token Management** with "Add New", **Support Case Preferences**); **Change** (switch account; account selection screen, "Account Type" column for mixed accounts); **Language** drop-down (English, Japanese, Korean, Mandarin, Spanish).
+**Profile menu** [Docs text]: **User Settings** (tabs **Personal Token Management** with "Add New", **Support Case Preferences**); **Change** (switch account; account selection screen with "Account Type" column for mixed partner/customer accounts); **Language** drop-down (English, Japanese, Korean, Mandarin, Spanish).
 
-**Notifications bell**: count badge observed [Demo Nov-2026]; panel contents not documented (June 2026 "Advance Notifications" feature) [Docs text] [Inferred].
+**Notifications bell**: count badge observed [Demo Nov-2026]; panel contents not documented (gap).
 
 ### 3.3 Left rail and module switcher
 
-- Every module page, including Home in the demo, has a left rail. Top item is a boxed **module switcher** showing the current module name and "›" (e.g., "Home ›", "Assessments ›" with an alarm-bell icon) [Demo Nov-2026] [VA screenshot].
-- Clicking the switcher opens the **Home menu** popover [Demo Nov-2026] (the docs never show it open; they call it "Home menu").
+- Every page, including Home, has a left rail. Its top item is a boxed **module switcher** showing the current module name and "›" (e.g., "Home ›", "Assessments ›" with an alarm-bell icon) [Demo Nov-2026].
+- Clicking the switcher opens the **Home menu** popover [Demo Nov-2026].
 - Rail items are icon + label; dividers separate groups; **Settings** sits at the bottom of the Assessments rail [Demo Nov-2026].
-- The docs' Launchpad screenshot shows no rail; the demo's Launchpad does. Treat the rail as present (demo prevails) [Demo Nov-2026] [Inferred: docs image was cropped].
 
-![Home menu popover opened from the rail's module switcher](screenshots/cisco_live_demo/02_home_menu_open.jpg)
-*Home menu popover: "Home ✓", Applications (Assets, "(Not running) Support", Assessments, Automated Validation Framework), System ("(Not running) System Settings"). Note the Home rail behind it: Launchpad, Dashboards, Cisco Support Tiers; and the right-edge "Feedback" tab. [Demo Nov-2026]*
+**Superseded (older-version notes):** the Oct-2026 Launchpad screenshot showed no left rail [Docs screenshot].
 
 #### Home menu popover `scr-home-menu`
 
-**Home menu content** [Demo Nov-2026]:
+![Home menu popover opened from the rail's module switcher](screenshots/cisco_live_demo/02_home_menu_open.jpg)
+*Home menu popover over the Launchpad; Home rail (Launchpad, Dashboards, Cisco Support Tiers) behind it; "Feedback" tab on the right edge. [Demo Nov-2026]*
 
 ```
 Home  ✓                      (current, highlighted pill)
@@ -207,112 +212,101 @@ Applications
   Assets
   ⊘ (Not running) Support
   Assessments
-  Automated Validation Framework     <- not in public docs
+  Automated Validation Framework
 System
-  ⊘ (Not running) System Settings     <- admins only per docs
+  ⊘ (Not running) System Settings
 ```
 
-Modules can show a **"(Not running)"** state with a ⊘ icon [Demo Nov-2026]. This state is not described in the docs; it may be specific to the demo tenant [Inferred].
+A module can show a **"(Not running)"** state with a ⊘ icon; in the demo tenant, Support and System Settings were in that state [Demo Nov-2026]. The meaning of "(Not running)" is not documented (gap). The docs describe the same menu as "Home menu > Assets / Assessments / Support / System Settings (admins only)" [Docs text].
 
 ### 3.4 Other global elements
 
 | Element | Description | Evidence |
 |---|---|---|
-| **Ask AI** button | Outlined button with IQ ring icon, top right of most pages (Overview, Inventory, assessment pages, asset evaluation pages). Opens the AI Assistant with page context preloaded. | [Docs screenshot] [Demo Nov-2026] [Video transcript] |
-| **Feedback** | Docs: floating round purple thumbs-up/down button bottom right. Demo: vertical **"Feedback"** tab fixed on the right edge. Used for feature requests, UX feedback, issues. | [Docs screenshot] [Demo Nov-2026] [Video transcript] |
-| Loading | Full-page "Loading…" spinner after login; **skeleton placeholders** (grey bars) while tables/pages load | [Demo Nov-2026] |
-| Back links / breadcrumbs | "← Findings By Asset", "← Quantum Readiness Assessment", "Quantum Readiness Assessment › Secure Boot" | [Demo Nov-2026] [Docs screenshot] |
-| Info icons ⓘ | Next to section headings and column headers (tooltips) | [Docs screenshot] |
-| Truncation | Long cell values and headers truncate with "…"; hover shows full value in a tooltip (e.g., Product ID `WS-C2960X-48TD-L`) | [Demo Nov-2026] |
+| **Ask AI** button | Outlined button with IQ ring icon, top right of pages (asset evaluation pages, Overview, Inventory, assessment pages). Opens the AI Assistant with page context preloaded. | [Demo Nov-2026] [Docs screenshot] [Video transcript] |
+| **Feedback** | Vertical **"Feedback"** tab fixed on the right edge of every page. Used for feature requests, UX feedback and issues. | [Demo Nov-2026] [Video transcript] |
+| Loading | Full-page "Loading…" spinner after login; **skeleton placeholders** (grey bars) while tables and pages load | [Demo Nov-2026] |
+| Back links / breadcrumbs | "← Findings By Asset" (asset page); last documented: "← Quantum Readiness Assessment", "Quantum Readiness Assessment › Secure Boot" | [Demo Nov-2026] [Docs screenshot] |
+| Info icons ⓘ | Next to column headers and section headings (tooltips) | [Demo Nov-2026] [Docs screenshot] |
+| Truncation | Long cells and headers truncate with "…"; hovering shows the full value in a tooltip (e.g., Product ID `WS-C2960X-48TD-L`) | [Demo Nov-2026] |
 
-### 3.5 Navigation tree (consolidated)
+**Superseded (older-version notes):** Oct-2026 docs showed the feedback control as a floating round purple thumbs button at bottom right [Docs screenshot].
 
-Legend: `[D]` docs text, `[S]` docs/VA screenshot, `[N]` Nov-2026 demo, `[I]` inferred. URL paths are those observed in the demo; others unknown.
+### 3.5 Navigation tree (latest version)
+
+Legend: `[N]` Nov-2026 demo, `[S]` latest official screenshot (Oct 2026), `[D]` docs text. URL paths are those observed in the demo; all others are unknown.
 
 ```
 LOGIN  /login/  ("Log In", Email address, Log in, "Don't have a Cisco IQ account? Create account")  [N]
   └─ "Loading…"  /ui/  [N]
-TOP BAR (global): cisco IQ logo | AI Assistant icon [S] | Bell (badge) [N] | Help ? | Profile ▾ (User Settings, Change, Language) [S][D]
-FLOATING: Ask AI (per page) [S][N] | Feedback (button [S] / right-edge tab [N])
+TOP BAR (global): cisco IQ logo | Bell (badge) | Help ? | Profile ▾ (User Settings, Change, Language)  [N][D]
+PAGE-LEVEL: Ask AI button [N] | Feedback tab (right edge) [N]
 
-HOME  (module switcher "Home ›")
+HOME  (switcher "Home ›"; rail: Launchpad, Dashboards, Cisco Support Tiers)  [N]
 ├─ Launchpad                      /ui/platform-home/overview [N]
 │   ├─ Welcome, <name>
-│   ├─ Get Started (collapsible journey)                         [S][N]
-│   ├─ AI Assistant card (embedded)                              [S]  (not seen in demo)
-│   ├─ Resilient Infrastructure Playbook for the AI Era (collapsible) [N]
-│   ├─ Modules card [S] / "Applications" card [N]: Assets, Assessments, Support tiles
-│   ├─ Resources > Cisco IQ API Docs                             [D]
-│   └─ Data Lens entry (beta)                                    [D]
-├─ Dashboards                                                    [N rail][D]
-│   ├─ Hardware Planning (tab)                                   [S]
-│   └─ Peer Benchmarks (tab; SaaS, not partners)                 [S][D]
+│   ├─ Get Started (collapsible)
+│   ├─ ✦ Resilient Infrastructure Playbook for the AI Era (collapsible)
+│   └─ Applications card: Assets, Support, … (further tiles below the fold)
+├─ Dashboards: tabs Hardware Planning | Peer Benchmarks          [N rail][S]
 ├─ Cisco Support Tiers                                           [N rail]
-├─ Playbooks > Resilient Infrastructure Playbook                 [S][D] (entry point placement [I])
-│   ├─ Exposure Assessment (Map the Attack Surface; Remediate Critical and High Exposures; Modernize Legacy Systems / Future-Proof Your Infrastructure)
-│   ├─ Infrastructure Modernization (IOS-XE upgrade workflow: Plan > Prepare > Execute > Verify)
-│   └─ Defense Resiliency
-├─ Reports                                                       [S][D]
-│   ├─ Your Reports (Saved Reports table; report detail with snapshots)
-│   └─ Executive Reports (Signature, account admins)
-└─ Data Lens (beta, Oct 2026): landing stats > Estate Composition (Sankey)  [D]
+├─ Resilient Infrastructure Playbook: Exposure Assessment | Infrastructure Modernization | Defense Resiliency  [S][D]
+├─ Reports: Your Reports | Executive Reports                     [S][D]
+├─ Data Lens (beta): landing > Estate Composition                [D]
+└─ Resources > Cisco IQ API Docs                                 [D]
+   (Where Playbooks, Reports, Data Lens and Resources are linked from in the Nov-2026 Home is not shown: gap.)
 
-ASSETS  (module switcher "Assets ›")                             [D]; rail order [I]
+ASSETS  (switcher "Assets ›")                                    [D]; rail order not shown
 ├─ Overview
 ├─ Inventory  → Asset detail (Details | Product Alerts | Hardware | Software)
 ├─ Service Contracts
 ├─ Services EA Summary
 └─ End of Life (Hardware End of Life | Software End of Life)
 
-ASSESSMENTS  (module switcher "Assessments ›")
-├─ Overview                       /ui/assessments/dashboards/risk-overview (Quantum tab) [N]
-│   ├─ Tabs [N]: Summary | Quantum | Core Network | +   (docs: one long page [S])
-├─ Findings by Asset              /ui/assessments/evaluated-assets [N]   (page title "Asset Findings" in docs [S])
-│   └─ <asset> Evaluation Results /ui/assessments/evaluated-assets/<serial>/summary [N]
-│       Tabs: Summary | Security Advisories | Security Hardening | Configuration | Field Notices | More ▾ (Quantum Readiness …)
-│             └─ /ui/assessments/evaluated-assets/<serial>/quantum-readiness [N]
-├─ ─────────
+ASSESSMENTS  (switcher "Assessments ›")                          [N]
+├─ Overview  — tabs: Summary | Quantum | Core Network | +
+│     Quantum tab: /ui/assessments/dashboards/risk-overview
+├─ Findings by Asset              /ui/assessments/evaluated-assets
+│   └─ <asset> Evaluation Results /ui/assessments/evaluated-assets/<serial>/summary
+│       tabs: Summary | Security Advisories | Security Hardening | Configuration | Field Notices | More ▾
+│             More ▾ › Quantum Readiness  /ui/assessments/evaluated-assets/<serial>/quantum-readiness
+├─ ───────
 ├─ Security Advisories
 ├─ Security Hardening
 ├─ Configuration
-├─ Quantum Safe Infrastructure [S] / Quantum-Safe Infrastructure [N]  → page "Quantum Readiness Assessment"
-│   └─ Rule detail → Asset readiness (Readiness | Asset and Rule Info)
 ├─ Field Notices
-├─ Software Release Conformance   [S] (absent from demo rail)
-├─ Certificate Expiration         [S] (absent from demo rail)
-├─ Priority Bugs                  [D] (below crop; absent from demo rail)
-├─ ─────────
-└─ Settings                       [N] (content not shown)
-   (Demo rail order: Overview, Findings by Asset, —, Security Advisories, Security Hardening, Configuration,
-    Field Notices, Quantum-Safe Infrastructure, —, Settings)
-   (Docs/VA rail order: Overview, Findings by Asset, —, Security Advisories, Security Hardening, Configuration,
-    Quantum Safe Infrastructure, Field Notices, Software Release Conformance, Certificate Expiration, …)
+├─ Quantum-Safe Infrastructure  → "Quantum Readiness Assessment" page [S]
+│   └─ Rule detail [S] → Asset readiness: Readiness | Asset and Rule Info [S]
+├─ ───────
+└─ Settings
+   Documented assessments not in the Nov-2026 demo rail (current placement unknown): Software Release Conformance,
+   Certificate Expiration, Priority Bugs [D]
 
-SUPPORT  (module switcher "Support ›")                           [D]
+SUPPORT  (switcher "Support ›")                                  [D]
 ├─ Overview
 ├─ Cases → Case detail (Summary | Notes | Files | Associated bugs | Associated RMAs)
 ├─ Your Cases
 ├─ RMAs → RMA detail
 └─ Your RMAs
 
-AUTOMATED VALIDATION FRAMEWORK                                   [N] (menu entry only; no content known)
+AUTOMATED VALIDATION FRAMEWORK                                   [N] (menu entry only; content unknown)
 
-SYSTEM SETTINGS  (admins only; "Home > System Settings" opens Account Details)  [D]
+SYSTEM SETTINGS  (admins only; opens Account Details)            [D]
 ├─ Account Details
 ├─ Data Connectors (cloud connectors; Add Cisco IQ Link; legacy collectors)
 ├─ Service Contracts
 ├─ Identity & Access: Users | User Groups | Resource Groups | Service Accounts | Partners
 ├─ Tags
-├─ File Upload (Files | Assets tabs)
+├─ File Upload (Files | Assets)
 ├─ Package Catalog
 └─ Virtual Appliances
 
-AI ASSISTANT (overlay / full screen; from top-bar icon, Ask AI, or Launchpad card)  [S][D]
+AI ASSISTANT (opened via Ask AI)                                 [S][D]
 ├─ New thread
 ├─ Prompt library
-└─ Threads (grouped Today / by month)
+└─ Threads (Today / by month)
 
-VIRTUAL APPLIANCE (v1.3.0) extras: Identity Providers page [S]; text console Main Menu [S]
+VIRTUAL APPLIANCE v1.3.0 (separate deployment): Identity Providers page [S]; text console Main Menu [S]
 ```
 
 The machine-readable version is `data/navigation_map.json`.
@@ -342,29 +336,26 @@ Shown at login for multi-account users and via Profile > **Change**. List of acc
 
 - Path `/ui/platform-home/overview` [Demo Nov-2026]. Default landing page.
 - Rail [Demo Nov-2026]: **Home ›** (switcher), **Launchpad** (active), **Dashboards**, **Cisco Support Tiers**.
-- Main column, top to bottom:
-
-| # | Docs (Oct 2026) [Docs screenshot] | Demo (Nov 2026) [Demo Nov-2026] |
-|---|---|---|
-| 1 | "Welcome, <name>" | "Welcome, <User Name>" |
-| 2 | "⌄ Get Started" collapsible card (guided journey) | **Get Started** collapsible row |
-| 3 | **"AI Assistant"** card: IQ ring + "How can I help today?", 2x2 suggested prompt tiles ("Summarize assets past Last Date of Support (LDOS).", "Show me my open cases", a syslog `%ROUTING-BGP-5-ADJCHANGE` question, "Are there any advisories related to DHCP?"), input "Ask the AI Assistant a question" with paperclip and send, footer "Assistant can make mistakes. Verify responses." | (not visible) |
-| 4 | **"Modules"** card, tiles with icons in purple squares | **"✦ Resilient Infrastructure Playbook for the AI Era"** collapsible, subtitle "Follow each step to ensure your infrastructure is resilient to emerging threats." |
-| 5 | | **"Applications"** card: "Unlock personalized, proactive, and predictive insights to enhance decision-making and improve operational efficiency." Tiles: **Assets** (cube icon), **Support**, (more below fold) |
-
-- Tile descriptions [Docs screenshot]: **Assets** "Up-to-date visibility and comprehensive view of assets to optimize utilization, reduce risk, and improve planning"; **Assessments** "Automated security assessments that evaluate device configurations and advisories to identify vulnerable assets"; **Support** "Easily open, monitor, and resolve your Cisco support cases with intelligent insights and proactive recommendations to accelerate issue resolution."
+- Main column, top to bottom [Demo Nov-2026]:
+  1. **"Welcome, <User Name>"**.
+  2. **"Get Started"**: collapsible row with chevron.
+  3. **"✦ Resilient Infrastructure Playbook for the AI Era"**: collapsible, subtitle "Follow each step to ensure your infrastructure is resilient to emerging threats."
+  4. **"Applications"** card: "Unlock personalized, proactive, and predictive insights to enhance decision-making and improve operational efficiency." Tiles: **Assets** (cube icon); **Support** ("Easily open, monitor, and resolve your Cisco support cases with intelligent insights and proactive recommendations to accelerate issue resolution."); further tiles below the fold (not shown: gap).
+- Tile descriptions last documented for the other tiles [Docs screenshot]: **Assets** "Up-to-date visibility and comprehensive view of assets to optimize utilization, reduce risk, and improve planning"; **Assessments** "Automated security assessments that evaluate device configurations and advisories to identify vulnerable assets".
 - **Get Started journey** (varies by RBAC) [Docs text]. Admin steps: Connecting Cisco Cloud Products → Adding Service Contracts → Connecting Cisco IQ Link → Managing User Access (at least two users) → Exploring Cisco IQ. General users: Exploring Cisco IQ → Generating Your First AI Report → Asking the AI Assistant a Question.
-- Also on Launchpad per docs: **Resources > "Cisco IQ API Docs"**, **Data Lens** entry [Docs text].
+- Per docs, Launchpad also gives access to **Resources > "Cisco IQ API Docs"** and **Data Lens** [Docs text]; their position on the Nov-2026 Launchpad is not shown (gap).
 
 ![Launchpad in the Nov 2026 demo](screenshots/cisco_live_demo/01_launchpad_home.jpg)
 *Launchpad: Welcome, Get Started, Resilient Infrastructure Playbook for the AI Era, Applications card. [Demo Nov-2026]*
 
-![Launchpad with embedded AI Assistant and Modules card](screenshots/official_docs_saas/embedded-ai-assistant.png)
-*Launchpad in docs: embedded AI Assistant card and Modules tiles. [Docs screenshot]*
+**Superseded (older-version notes):** the Oct-2026 Launchpad had no left rail, an embedded **"AI Assistant"** card ("How can I help today?", 2x2 prompt tiles such as "Summarize assets past Last Date of Support (LDOS).", input "Ask the AI Assistant a question", footer "Assistant can make mistakes. Verify responses.") and a **"Modules"** card instead of "Applications" [Docs screenshot]. Whether the AI card still exists below the fold in Nov 2026 is unknown (gap).
+
+![Launchpad, Oct 2026 docs](screenshots/official_docs_saas/embedded-ai-assistant.png)
+*Superseded Launchpad variant with embedded AI Assistant and Modules card. [Docs screenshot]*
 
 #### Cisco Support Tiers `scr-cisco-support-tiers`
 
-Home rail item [Demo Nov-2026]. Content not shown in any image; presumably the tier/capability matrix from the docs' "Cisco Support Tiers" page (see §2.3) [Inferred].
+Home rail item [Demo Nov-2026]. Its content is not shown in any source (gap). The docs have a "Cisco Support Tiers" page with the tier/capability matrix of §2.3 [Docs text].
 
 ### 4.2 Dashboards
 
@@ -406,7 +397,7 @@ Step cards [Docs screenshot] [Docs text]:
 - **"Remediate Critical and High Exposures"**: Critical and High Advisories Count, Affected Assets, "Assets Affected by Importance" chart.
 - **"Modernize Legacy Systems"**: KPIs "606 Hardware assets past LDOS", "294 Assets past End of Vulnerability / Security Support"; "Hardware LDOS Outlook" bar; support pie; by-importance bar split by IOS-XE/NX-OS [Docs screenshot].
 - **"Future-Proof Your Infrastructure"** (VA guide text): KPI **"Not quantum-ready"**, pie **"Quantum Safe Readiness Status"** (quantum-ready, hardware refresh required, software upgrade required, to be determined, missing asset information, not eligible), bar **"Assets Not-Quantum Ready by Importance"** [Docs text]. The SaaS image named `future-proof-your-infrastructure.png` shows only the "Modernize Legacy Systems" card [Docs screenshot].
-- Webinars describe it as a 3-step cycle or as 4 steps (map, prioritize by Importance Critical/High/Medium/Low/Unassigned, upgrade, modernize) [Video transcript]; the four steps are probably cards inside the tabs [Inferred].
+- Webinars describe it as a 3-step cycle or as 4 steps (map, prioritize by Importance Critical/High/Medium/Low/Unassigned, upgrade, modernize) [Video transcript].
 
 ![Resilient Infrastructure Playbook](screenshots/official_docs_saas/resilient-infrastructure-playbook.png)
 *Playbook tabs and "Map the Attack Surface" card. [Docs screenshot]*
@@ -458,7 +449,7 @@ Entry: "click Data Lens from the Launchpad" [Docs text]. All [Docs text]; no scr
 
 #### AI Assistant (full screen / overlay) `scr-ai-assistant`
 
-- Opened from the top-bar AI icon, any **"Ask AI"** button (with page context), or the Launchpad card [Docs text]. Default view full screen; chosen view persists [Docs text].
+- Opened from any **"Ask AI"** button, with page context [Demo Nov-2026] [Docs text]. Default view full screen; chosen view persists [Docs text]. (Superseded: Oct-2026 docs also showed a top-bar AI icon and an embedded Launchpad card [Docs screenshot].)
 - Layout [Docs screenshot]: title **"AI Assistant"**; top-right icons new-thread (pencil), view-size toggle ⌄, close ×. Left panel: **"New thread"**, **"Prompt library"**, **"Threads"** grouped by **"Today"** and month (e.g., "August": "Asset Explorer conversation", "Summarize assets past Last Date…"). Centre: IQ ring, "How can I help today?", disclaimer "Start typing to get started. I have limitations and won't always get it right…", 2x2 prompt tiles, input bar at bottom.
 - Capabilities [Docs text]: file upload (.txt, .xls, .csv, .jpg, .pdf, .zip, .rar, .7z, .gz, .tar; 100 MB/file, 500 MB/thread); **"Analyze Response"** → chart summary with "Download PDF", "Customize", "Save" (to Your Reports); CSV export of large results (Assets, Configuration, Security Advisories, Security Hardening, Priority Bugs, Certificates, Software Conformance; **not Quantum Readiness**); background tasks for long requests; chat history server-side 1 year (Oct 2026); shows its task breakdown while working [Video transcript]; can create cases and RMAs; PowerPoint output seen in a webinar [Video transcript].
 - Restrictions: not available to Cisco Support Resale partners; device-level troubleshooting needs Standard+ and IQ Link v1.2.5+; VA needs a GPU node [Docs text].
@@ -557,41 +548,40 @@ From Help > Open a case > Cisco IQ Issue / "Report an Issue": Affected product, 
 
 Entry: Home menu > Assessments, or Launchpad tile [Docs text] [Demo Nov-2026]. Purpose: "Automated security assessments that evaluate device configurations and advisories to identify vulnerable assets" [Docs screenshot]. Assessment types: Security Advisories, Field Notices, Security Hardening, Configuration, Software (Release) Conformance, Certificates (TLS expiry), Priority Bugs (Oct 2026), Quantum Readiness [Docs text]. Concepts: Assessment (triggered "on demand, on a schedule, or by an event"), Assessment Execution, Finding, Insight, Recommendation, Report [Docs text].
 
-**Rail** (two observed variants):
+**Rail** (exact order) [Demo Nov-2026]:
 
-| # | Docs / VA (Oct 2026) [VA screenshot] | Demo (Nov 2026) [Demo Nov-2026] |
-|---|---|---|
-| 1 | Assessments › (switcher, alarm-bell icon) | Assessments › |
-| 2 | Overview | Overview |
-| 3 | Findings by Asset | Findings by Asset |
-| — | divider | divider |
-| 4 | Security Advisories | Security Advisories |
-| 5 | Security Hardening | Security Hardening |
-| 6 | Configuration | Configuration |
-| 7 | **Quantum Safe Infrastructure** | Field Notices |
-| 8 | Field Notices | **Quantum-Safe Infrastructure** |
-| 9 | Software Release Conformance | — divider |
-| 10 | Certificate Expiration | **Settings** |
-| 11 | (Priority Bugs, below crop [Docs text]) | |
+1. **Assessments ›** (module switcher, alarm-bell icon)
+2. **Overview**
+3. **Findings by Asset**
+4. divider
+5. **Security Advisories**
+6. **Security Hardening**
+7. **Configuration**
+8. **Field Notices**
+9. **Quantum-Safe Infrastructure** (two-line label)
+10. divider
+11. **Settings**
 
-Simulator recommendation: use the demo order and labels, optionally exposing Software Release Conformance, Certificate Expiration and Priority Bugs behind a tenant flag (they exist in docs; the demo tenant simply does not show them) [Inferred].
+Software Release Conformance, Certificate Expiration and Priority Bugs are documented assessments (Jul and Oct 2026 release notes) but are not in the Nov-2026 demo rail; their current placement is unknown (gap) [Docs text] [Demo Nov-2026].
 
-#### Assessments Overview, docs single-page layout `scr-assessments-overview`
+**Superseded (older-version notes):** the Oct-2026 rail read Overview, Findings by Asset, —, Security Advisories, Security Hardening, Configuration, **Quantum Safe Infrastructure**, Field Notices, Software Release Conformance, Certificate Expiration (Priority Bugs below the crop); no Settings item visible [VA screenshot] [Docs text].
 
-Title **"Assessments Overview"**; one long scrolling page [Docs screenshot] [VA screenshot]. Section order: **Security Assessments** → **Quantum Readiness ⓘ** → **Quantum Safe Pillars ⓘ** → **Infrastructure Summary** card → **Other Assessments**.
+#### Assessments Overview, single-page layout (VA v1.3.0) `scr-assessments-overview`
+
+This is the Overview layout of the **Virtual Appliance v1.3.0** (and of SaaS up to Oct 2026; superseded in SaaS by the tabbed Overview below). Title **"Assessments Overview"**; one long scrolling page [VA screenshot] [Docs screenshot]. Section order: **Security Assessments** → **Quantum Readiness ⓘ** → **Quantum Safe Pillars ⓘ** → **Infrastructure Summary** card → **Other Assessments**.
 - Security Assessments: "Security Advisories" (bar, x "Severity" Critical/High, y "Rule violations"; e.g., VA 4 / 53) and "Security Hardening" (bar, Critical…Informational; VA High 12, Medium 55, Low 15), each with **"View details"**.
 - Quantum sections: see §6.6.
 - Other Assessments: "Configuration" (bar by severity; VA High 27, Medium 201, Low 115, Informational 3), "Field Notices" (Critical 2, High 2, Medium 3, No severity 13), **"Certificate Expiration Outlook"** (x "Expiration timeframe": Expired, Expires in < 3 d…, 4-7 d…, 8-30…, 31-90…, 91-18…, 180+…; y "Certificates expiring"), **"Software Conformance"** (stacked bar by Software type IOS / IOS-XE / IOS XR / NX-OS; legend Conformant, Non-conformant, Inconclusive, Not applicable), "Priority Bugs with Affected Assets by Severity" (SaaS) — each with "View details"; clicking a bar opens the page pre-filtered [Docs screenshot] [VA screenshot] [Docs text].
 
-![Assessments Overview (SaaS docs)](screenshots/official_docs_saas/assessments-overview.png)
-*Assessments Overview single-page layout (SaaS, Oct 2026). [Docs screenshot]*
-
 ![Assessments Overview (VA)](screenshots/official_docs_virtual_appliance/va-assessments-overview.png)
 *Assessments Overview on VA v1.3.0 including Certificate Expiration Outlook and Software Conformance charts. [VA screenshot]*
 
+![Assessments Overview (SaaS, Oct 2026)](screenshots/official_docs_saas/assessments-overview.png)
+*Superseded SaaS variant of the same single-page layout (Oct 2026). [Docs screenshot]*
+
 #### Assessments Overview › Summary tab `scr-assessments-overview-summary`
 
-Demo layout [Demo Nov-2026]: page title **"Overview"**, tabs **Summary | Quantum | Core Network | +** (the "+" adds a custom dashboard tab [Inferred from icon]).
+Layout [Demo Nov-2026]: page title **"Overview"**, tabs **Summary | Quantum | Core Network | +** (what "+" does is not shown: gap).
 - **Assets** card: two KPI tiles **1,290 "Evaluated"**, **94 "With rule failures"**.
 - **Security assessments** section: two side-by-side chart cards with **"View details"**: "Security Advisories Rules With Failed Assets By Severity", "Security Hardening Rules With Failed Assets By Severity" (severity bar charts; bars below the fold).
 
@@ -604,32 +594,43 @@ Path `/ui/assessments/dashboards/risk-overview` [Demo Nov-2026]. Fully described
 
 #### Assessments Overview › Core Network tab `scr-assessments-overview-core-network`
 
-Tab label seen [Demo Nov-2026]; content never shown. Possibly a custom dashboard created with "+" [Inferred].
+Tab label seen [Demo Nov-2026]; content never shown (gap).
 
 #### Findings by Asset `scr-findings-by-asset`
 
-Rail label "Findings by Asset"; docs page title **"Asset Findings"**, demo page title **"Findings by Asset"**. Path `/ui/assessments/evaluated-assets` [Demo Nov-2026]. Lists assets evaluated by any assessment [Docs text].
+Rail label and page title **"Findings by Asset"**. Path `/ui/assessments/evaluated-assets` [Demo Nov-2026]. Lists assets evaluated by assessments [Docs text].
+- Toolbar: 🔍 Search · **Product type ▾** · **Product family ▾** · **Filters** (funnel) · "5332 results" · **Export** (outlined); gear at the far right of the header row [Demo Nov-2026].
+- Columns, left to right (headers truncated on screen) [Demo Nov-2026]:
 
-| Aspect | Docs (Oct 2026) [Docs screenshot] | Demo (Nov 2026) [Demo Nov-2026] |
-|---|---|---|
-| Toolbar | Search, Filters ▾, N results, Export, Saved Filters ▾, gear | 🔍 Search · **Product type ▾** · **Product family ▾** · **Filters** (funnel) · "5332 results" · **Export** (outlined) |
-| Columns | Name, Serial Number, IP Address, Importance ⓘ, Support Tier, Configuration…, Security…, Field Notices…, Security… ⓘ, Prio[rity Bugs]…, more behind gear | **Name** (link), **Imp… ⓘ** (Importance, e.g., "Critical"), **Product ID** (truncated; hover tooltip), **Securi ty…** (Security Advisories count: 60, 20, 32, 21, 30, 9), **Securi ty…** (Security Hardening count: 19, 27, 23, 25), **Configura…** (59, 55, 58, 53, 57), **Field Noti…** (1–3), **Secure communication readiness** (status chip), **Secure e…** (Secure platform readiness), more off-screen (likely Crypto agility readiness [Inferred]), gear |
-| Readiness chips | — | ✔ "Quantum ready", ✖ "Not quantum ready", ◐ "Quantum ready (with future software release)" |
-| Row action | Name link → asset evaluation page | same; skeleton loader while loading |
+| Column (as shown) | Meaning / sample values |
+|---|---|
+| Name | link; truncated (`BGL14…`, `CP-ST…`, `Devic…`) |
+| Imp… ⓘ | Importance, e.g., "Critical" |
+| Product ID | truncated; hover tooltip shows full value (`WS-C2960X-48TD-L`); others `C9300-…`, `C9300L…`, `C9606R`, `CDB-8U` |
+| Securi ty… | Security Advisories count (60, 20, 32, 21, 30, 9) |
+| Securi ty… | Security Hardening count (19, 27, 23, 25) |
+| Configura… | Configuration count (59, 55, 58, 53, 57) |
+| Field Noti… | Field Notices count (1–3) |
+| Secure communication readiness | chip ✔ "Quantum ready" / ✖ "Not quantum ready" / ◐ "Quantum ready (with future software release)" |
+| Secure e… | Secure platform readiness chip (✖ "Not q…") |
+| (further columns off-screen) | not shown (gap) |
 
-Sample Product IDs [Demo Nov-2026]: `WS-C2960X-48TD-L`, `C9300-…`, `C9300L-…`, `C9606R`, `CDB-8U`. Sample names truncated `BGL14…`, `CP-ST…`, `Devic…`. Row count (5,332) exceeds the Overview's 1,290 evaluated assets; unexplained (probably all inventory rows) [Inferred].
+- Row action: click **Name** → asset evaluation page; skeleton loader while loading [Demo Nov-2026].
+- The row count (5,332) exceeds the Overview's 1,290 evaluated assets; the product does not explain this on screen (gap).
+
+**Superseded (older-version notes):** Oct-2026 page title "Asset Findings"; toolbar Search, Filters ▾, N results, Export, Saved Filters ▾; columns Name, Serial Number, IP Address, Importance ⓘ, Support Tier, Configuration…, Security…, Field Notices…, Security… ⓘ, Prio[rity Bugs]… [Docs screenshot].
 
 ![Findings by Asset table](screenshots/cisco_live_demo/04_findings_by_asset_table.jpg)
 *Findings by Asset with per-pillar quantum readiness columns. [Demo Nov-2026]*
 
 ![Asset Findings (docs)](screenshots/official_docs_saas/asset-findings.png)
-*Asset Findings list in the Oct 2026 docs. [Docs screenshot]*
+*Superseded variant: "Asset Findings" list (Oct 2026). [Docs screenshot]*
 
 #### Asset evaluation page › Summary tab `scr-asset-evaluation-summary`
 
 Path `/ui/assessments/evaluated-assets/<serial>/summary` (e.g., `SIMDEMONC62`) [Demo Nov-2026].
 - Back link **"← Findings By Asset"**; title **"<asset name> Evaluation Results"** (e.g., "Device_48_0_1_61 Evaluation Results"); subtitle = product description ("Catalyst 9300L 48p data ,4×10G Uplink, Base Switch"); **Ask AI** top right.
-- Tabs: **Summary | Security Advisories | Security Hardening | Configuration | Field Notices | More ▾** (More contains **Quantum Readiness**; docs list further tabs Software Version, Certificates, Priority Bugs, which presumably sit in More [Inferred]).
+- Tabs: **Summary | Security Advisories | Security Hardening | Configuration | Field Notices | More ▾** (More contains **Quantum Readiness**; the docs list further asset tabs Software Version, Certificates and Priority Bugs, whose current placement is not shown: gap).
 - **Asset Info** card with **"View full asset details"** link: Product ID (C9300L-48T-4X), Product type (Switches), IP address (48.0.1.61), Serial number (SIMDEMONC62), Software version (16.12.2), Location (SANTA CLARA,CA,USA), Support tier (`Signature` pink outlined pill), Last collection ⓘ ("6 hours ago").
 - **Quantum-readiness summary**: three pillar cards (same as the Quantum Readiness tab, §6.8).
 
@@ -638,7 +639,7 @@ Path `/ui/assessments/evaluated-assets/<serial>/summary` (e.g., `SIMDEMONC62`) [
 
 #### Asset evaluation page › other assessment tabs `scr-asset-evaluation-assessment-tab`
 
-Tabs Security Advisories, Security Hardening, Configuration, Field Notices (and in More: Software Version, Certificates, Priority Bugs) show that assessment's results for one asset [Docs text]. Content not captured. Simulator: reuse the "Results by rule" pattern of §6.8 with the assessment's own result vocabulary [Inferred].
+Tabs Security Advisories, Security Hardening, Configuration, Field Notices (and in More: Software Version, Certificates, Priority Bugs) show that assessment's results for one asset [Docs text]. Their layout is not captured in any source (gap).
 
 #### Asset evaluation page › Quantum Readiness tab `scr-asset-quantum-readiness`
 
@@ -671,7 +672,7 @@ Rail item **"Settings"** at the bottom of the Assessments rail [Demo Nov-2026]. 
 
 ### 4.10 Automated Validation Framework `scr-automated-validation-framework`
 
-Listed under "Applications" in the demo's Home menu [Demo Nov-2026]. Not in any public doc. The Prompt Library has a "Validation" topic and the AI Assistant a "Validation" capability [Docs text], which may be related [Inferred]. Content unknown.
+Listed under "Applications" in the Home menu [Demo Nov-2026]. Not in any public doc. Content unknown (gap).
 
 ### 4.11 System Settings (Account Administrators only)
 
@@ -723,14 +724,14 @@ Profile menu > User Settings: tabs **"Personal Token Management"** ("Add New") a
 
 | Control | Behaviour (exact labels) | Evidence |
 |---|---|---|
-| **List toolbar** | Search · "Filters ▾" · "N results" · "Export" · "Saved Filters ▾" · gear. Demo pages add quick-filter drop-downs (e.g., "Product type ▾", "Product family ▾", "Severity ▾", "Result ▾", "Audit focus ▾") before "Filters". | [Docs screenshot] [Demo Nov-2026] |
+| **List toolbar** | Search · quick-filter drop-downs where present (e.g., "Product type ▾", "Product family ▾", "Severity ▾", "Result ▾", "Audit focus ▾") · "Filters" · "N results" · "Export"; gear for columns. Last documented assessment and inventory pages also show "Saved Filters ▾". | [Docs screenshot] [Demo Nov-2026] |
 | **Filters** | Builder: Attribute (e.g., Support Tier, Importance) + Operator ("Contains", "Is", "Is not", "Is empty", "Is not empty") + Value → **"Apply Filter"** | [Docs text] |
 | **Saved filters** | "Save filter" → "Name saved filter" window → "Save Filter"; manage via "Saved Filters > Manage saved filters" (Edit / Delete icons); stored per user, per account | [Docs text] |
 | **Table Settings (gear)** | Toggle **Charts** and **Insights**; density **"Condensed", "Compact", "Comfy", "Spacious"**; column check boxes; drag-and-drop column order; "The Name column cannot be removed." | [Docs text] |
 | **Sorting** | ⇅ on sortable headers (e.g., Severity, Did Not Pass, Rule) | [Docs screenshot] [Demo Nov-2026] |
 | **Export** | Export → File type (**.xls** or **.csv**) → row option → File name → column check boxes → Export. Cases export CSV max 10,000. Dashboard graphs cannot be downloaded directly. | [Docs text] [Video transcript] |
 | **Chart drill-down** | "View details" / "Open in Assets" / clicking a bar or slice opens the list pre-filtered | [Docs text] [Docs screenshot] |
-| **Customize dashboards** | "Customize" → drag-and-drop widgets, Delete icon, "Reset to default", "Save" → toast "Dashboard Saved"; per user across devices. Demo Overview tabs + "+" suggest custom dashboard tabs [Inferred]. | [Docs text] [Demo Nov-2026] |
+| **Customize dashboards** | "Customize" → drag-and-drop widgets, Delete icon, "Reset to default", "Save" → toast "Dashboard Saved"; per user across devices. | [Docs text] |
 | **AI Insights banner** | Gradient-bordered banner "✦ Insights:" with AI text (red highlights for problem phrases), expand chevron, thumbs feedback, **"Full Analysis"**; only on select pages; size limits (e.g., ≤ 25,000 physical assets) | [Docs screenshot] [Docs text] |
 | **Full Analysis** | Opens graphs/charts/narrative; customize in natural language ("refocus", add, edit, delete, reorder sections) reviewed as tracked changes → "Keep"; **"Download PDF"**; **"Save"** to Your Reports (named; snapshots on "Regenerate") | [Docs text] [Video transcript] |
 | **Ask AI** | Opens AI Assistant with page/asset/case context preloaded | [Docs text] [Video transcript] |
@@ -761,7 +762,7 @@ Profile menu > User Settings: tabs **"Personal Token Management"** ("Add New") a
 | **Quantum Ready Assessment(s)** | FAQ; Cisco Live Jun 2026 blog and press | [Docs text] [Secondary] |
 | "Assessments - Quantum" | Prompt Library topic | [Docs text] |
 
-**Simulator labels:** rail "Quantum-Safe Infrastructure"; page title "Quantum Readiness Assessment"; Overview tab "Quantum"; asset tab "Quantum Readiness".
+**Current labels (Nov 2026):** rail "Quantum-Safe Infrastructure"; Overview tab "Quantum"; asset tab "Quantum Readiness" (in "More ▾"); assessment page title "Quantum Readiness Assessment" (last documented Oct 2026). The other names are aliases in docs, notes and press.
 
 ### 6.2 Timeline
 
@@ -786,45 +787,47 @@ Partners: results "scoped to your organization only" [Docs text]. Infrastructure
 
 ### 6.4 Pillars
 
-| Docs UI label (Oct 2026) | Demo label (Nov 2026) | FAQ / press | Demo "Audit focus" value | Evidence |
+| Current label (Nov 2026) | "Audit focus" value in asset rule table | Superseded UI label (Oct 2026) | FAQ / press | Evidence |
 |---|---|---|---|---|
-| **Quantum Safe Communications** | **Secure communication** (asset and fleet) | secure communications | "Secure communic…" (assumed "Secure communication") | [Docs screenshot] [Demo Nov-2026] [Docs text] |
-| **Quantum Safe Products** | **Secure platform** (asset) / **Secure platforms** (fleet) | secure platform | "Secure platform" | same |
-| **Crypto Agility** | **Crypto agility** | crypto agility | (not visible; presumably "Crypto agility") [Inferred] | same |
+| **Secure communication** (asset and fleet) | "Secure communic…" (truncated; full text not shown) | Quantum Safe Communications | secure communications | [Demo Nov-2026] [Docs screenshot] [Docs text] |
+| **Secure platform** (asset) / **Secure platforms** (fleet) | "Secure platform" | Quantum Safe Products | secure platform | same |
+| **Crypto agility** | not visible (no failed rule in this pillar) | Crypto Agility | crypto agility | same |
 
-Ordering: docs Communications, Products, Crypto Agility; demo Secure communication, Secure platform(s), Crypto agility.
+Order on screen: Secure communication, Secure platform(s), Crypto agility [Demo Nov-2026].
 
 ### 6.5 Rule catalog and its evolution
 
-**Oct 2026 model: 8 rules** (Rule Evaluations table, "8 results") [VA screenshot] [Docs screenshot]:
+**Current model (Nov 2026): 16 rules per asset**, named by network plane [Demo Nov-2026]. Only the 7 failed rules of the demo asset were visible (all **Critical**); the 9 passed rules were never scrolled into view, so their names, severities and audit focus are unknown (gap).
 
-| Rule (exact label) | Severity | Category | Rule ID |
+| Rule (exact label) | Severity | Result (demo asset) | Audit focus | Rule ID |
+|---|---|---|---|---|
+| Secure boot | Critical | Did not pass | Secure platform | `qr-secure-boot` |
+| Secure Storage | Critical | Did not pass | Secure platform | `qr-secure-storage` |
+| Management Plane: TLS | Critical | Did not pass | Secure communic… | `qr-mgmt-plane-tls` |
+| Management Plane: TLS (Server) | Critical | Did not pass | Secure communic… | `qr-mgmt-plane-tls-server` |
+| Control Plane: Device-to-Device Authentication | Critical | Did not pass | Secure communic… | `qr-ctrl-plane-device-auth` |
+| Data Plane: Layer 2: MACsec/MACSec | Critical | Did not pass | Secure communic… | `qr-data-plane-l2-macsec` |
+| Data Plane: Layer 2: WiFi | Critical | Did not pass | Secure communic… | `qr-data-plane-l2-wifi` |
+| (9 rules, names unknown) | unknown | Passed | unknown | `qr-unknown-passed-01` … `qr-unknown-passed-09` |
+
+At least one of the 9 unknown rules has audit focus Crypto agility: that pillar shows "Quantum ready" and no visible failed rule belongs to it [Inferred]. Press described secure communications as covering "control plane, management plane and data plane" in June 2026 [Secondary], consistent with the plane naming.
+
+**Superseded (older-version notes): 8-rule model (Oct 2026)** (Rule Evaluations table, "8 results") [VA screenshot] [Docs screenshot]. Columns were Rule / Severity / **Category**. Four of these rules visibly correspond to current rules; the other four have no visible counterpart in the Nov-2026 evidence, and whether they survive among the 9 unknown rules is not known (gap).
+
+| Oct-2026 rule (exact label) | Severity | Category | Current counterpart |
 |---|---|---|---|
-| Secure Boot | Critical | Quantum Safe Products | `qr-secure-boot` |
-| Secure Shell (SSH) | High | "Quantum Safe …" (Communications [Inferred]) | `qr-ssh` |
-| Transport Layer Security (TLS) | High | "Quantum Safe …" | `qr-mgmt-plane-tls` |
-| IPsec RFC 9370 | High | "Quantum Safe …" | `qr-ipsec-rfc9370` |
-| Encryption Method Swapping | High | **Crypto Agility** | `qr-encryption-method-swapping` |
-| Wireless | High | "Quantum Safe …" | `qr-data-plane-l2-wifi` |
-| SD-WAN | High | "Quantum Safe …" | `qr-sdwan` |
-| MACsec | High | "Quantum Safe …" | `qr-data-plane-l2-macsec` |
+| Secure Boot | Critical | Quantum Safe Products | `qr-secure-boot` (Secure boot) |
+| Transport Layer Security (TLS) | High | "Quantum Safe …" (truncated) | `qr-mgmt-plane-tls` (Management Plane: TLS) [Inferred] |
+| MACsec | High | "Quantum Safe …" | `qr-data-plane-l2-macsec` [Inferred] |
+| Wireless | High | "Quantum Safe …" | `qr-data-plane-l2-wifi` [Inferred] |
+| Secure Shell (SSH) | High | "Quantum Safe …" | none visible; catalog row `qr-ssh` |
+| IPsec RFC 9370 | High | "Quantum Safe …" | none visible; catalog row `qr-ipsec-rfc9370` |
+| SD-WAN | High | "Quantum Safe …" | none visible; catalog row `qr-sdwan` |
+| Encryption Method Swapping | High | **Crypto Agility** | none visible; catalog row `qr-encryption-method-swapping` |
 
-**Nov 2026 model: 16 results per asset**, named by network plane [Demo Nov-2026]. Only the 7 failed rules of the demo asset were visible (all **Critical**); the 9 passed rules were never scrolled into view:
+Full per-rule data is in `data/pqc_rules_catalog.csv`.
 
-| Rule (exact label, demo) | Severity | Result | Audit focus | Rule ID | Likely Oct-2026 ancestor |
-|---|---|---|---|---|---|
-| Secure boot | Critical | Did not pass | Secure platform | `qr-secure-boot` | Secure Boot |
-| Secure Storage | Critical | Did not pass | Secure platform | `qr-secure-storage` | (new) |
-| Management Plane: TLS | Critical | Did not pass | Secure communic… | `qr-mgmt-plane-tls` | Transport Layer Security (TLS) |
-| Management Plane: TLS (Server) | Critical | Did not pass | Secure communic… | `qr-mgmt-plane-tls-server` | split from TLS [Inferred] |
-| Control Plane: Device-to-Device Authentication | Critical | Did not pass | Secure communic… | `qr-ctrl-plane-device-auth` | (new) |
-| Data Plane: Layer 2: MACsec/MACSec | Critical | Did not pass | Secure communic… | `qr-data-plane-l2-macsec` | MACsec |
-| Data Plane: Layer 2: WiFi | Critical | Did not pass | Secure communic… | `qr-data-plane-l2-wifi` | Wireless |
-| 9 passed rules | unknown | Passed | unknown (at least one must be Crypto agility, since that pillar is "Quantum ready" and no failed rule has that focus [Inferred]) | `qr-unknown-passed-01..05` + candidates below | |
-
-**How the two models relate [Inferred].** The demo reorganises the Communications pillar by plane (Management / Control / Data, with Data split by layer), adds platform rules (Secure Storage; Cisco's migration guide also names "trust anchors" alongside secure boot and secure storage [Secondary]) and raises severities to Critical. Of the 8 Oct rules, four map visibly (Secure Boot, TLS, MACsec, Wireless). The other four (SSH, IPsec RFC 9370, SD-WAN, Encryption Method Swapping) are **candidates** for the 9 passed rules, probably renamed by plane (e.g., a management-plane SSH rule; a data-plane Layer 3 IPsec rule). That leaves at least 5 fully unknown rules. Press described secure communications as covering "control plane, management plane and data plane" as early as June 2026 [Secondary], supporting the plane model. Full per-rule data, including IDs for unknown rules, is in `data/pqc_rules_catalog.csv`.
-
-**Rule semantics known.**
+**Rule semantics known** (rule texts were last documented in Oct 2026; Nov-2026 rule detail pages were not shown):
 - **Secure Boot** description: "Secure Boot serves as the foundation of device integrity, designed to verify that only authenticated, vendor-signed software executes during the startup process. Traditional digital signature schemes used in these checks are vulnerable to quantum computing, which could theoretically allow an attacker to forge signature[s]…" Failure finding: "PQC-based quantum-resistant Secure Boot is not supported." Recommendation: "Secure Boot (PQC Chain of Trust) is not supported. Hardware refresh required for compliance." [Docs screenshot]
 - **Encryption Method Swapping** description: "Efficient encryption method swapping facilitates the deployment of new, quantum-resistant algorithms across your network elements through centralized configuration management. As quantum threats evolve, the ability to quickly update your cryptographic primitives is vital to maintaining a robust and modern…" Failure finding: "Efficient Encryption Method Swapping is not supported. Hardware refresh is required." [VA screenshot]
 - **IPsec RFC 9370**: RFC 9370 = IKEv2 Multiple Key Exchanges (hybrid ML-KEM); Aug 2026 ASR 1000 PSK "interim migration option" relates [Inferred].
@@ -859,9 +862,9 @@ This is `scr-assessments-overview-quantum` (demo tab) and the quantum sections o
 | Feature activation required | 10% | purple |
 | Quantum safe | 5% | coral/red |
 
-**Docs layout (Oct 2026)** [Docs screenshot] [VA screenshot]: heading "Quantum Readiness ⓘ" › card **"Quantum Safe Migration Progress"**, selector **"CNSA 2.0 - NSA /CNSS ⌄"** (blue text); "0 of 1,778 total assets are quantum-ready."; "0% of your assets currently meet quantum-ready standards. 100% will require action to become quantum-ready by 2030."; bar ticks 0/25/50/75/100% captioned **"by Dec 31, 2030"**; pill **"★ Quantum Safe alert"**, "0% of your networking assets are quantum-ready.", "Connect with your Cisco account team to plan hardware refreshes and begin your transition to quantum-ready security." Heading "Quantum Safe Pillars ⓘ": cards "X / Y quantum-ready" (SaaS 0/1,778, 0/1,778, 315/1,454; VA 0/78, 0/78, 32/78) with yellow "Quantum-ready" / red "Not quantum-ready / undetermined" bars. Card "Infrastructure Summary ⓘ" pie: SaaS Hardware refresh required 36% (red) / Not eligible 64% (grey-blue) / To be determined 0%; VA 87% / 8% / 5%.
+**Superseded (older-version notes): Oct-2026 SaaS layout, still the VA v1.3.0 layout** [Docs screenshot] [VA screenshot]: heading "Quantum Readiness ⓘ" › card **"Quantum Safe Migration Progress"**, selector **"CNSA 2.0 - NSA /CNSS ⌄"** (blue text); "0 of 1,778 total assets are quantum-ready."; "0% of your assets currently meet quantum-ready standards. 100% will require action to become quantum-ready by 2030."; bar ticks 0/25/50/75/100% captioned **"by Dec 31, 2030"**; pill **"★ Quantum Safe alert"**, "0% of your networking assets are quantum-ready.", "Connect with your Cisco account team to plan hardware refreshes and begin your transition to quantum-ready security." Heading "Quantum Safe Pillars ⓘ": cards "X / Y quantum-ready" (SaaS 0/1,778, 0/1,778, 315/1,454; VA 0/78, 0/78, 32/78) with yellow "Quantum-ready" / red "Not quantum-ready / undetermined" bars. Card "Infrastructure Summary ⓘ" pie: SaaS Hardware refresh required 36% (red) / Not eligible 64% (grey-blue) / To be determined 0%; VA 87% / 8% / 5%.
 
-**Standard selector.** Only CNSA 2.0 is confirmed on screen. A webinar transcript lists "CNSA 2.0, NSA CNSS, Australia, Canada, Japan, India" and says a region selector "defaults to the US" [Video transcript]; Fierce says users "select the applicable standard" per geography [Secondary]. The demo's US flag supports a country-keyed selector [Inferred]. The selection presumably changes target dates and percentages [Inferred]. No doc names ASD, BSI, ANSSI, NCSC or Asian standards.
+**Standard selector.** Current label 🇺🇸 **"CNSA 2.0 ▾"** [Demo Nov-2026]; the open list was never shown, and only CNSA 2.0 is confirmed on screen. A webinar transcript lists "CNSA 2.0, NSA CNSS, Australia, Canada, Japan, India" and says a region selector "defaults to the US" [Video transcript]; Fierce says users "select the applicable standard" per geography [Secondary]. The other options and what a change does to the card are gaps. No doc names ASD, BSI, ANSSI, NCSC or Asian standards.
 
 **Aggregation logic [Inferred].** An asset is "quantum-safe" only if it passes every applicable pillar: demo 65 ≤ min(425, 322, 469); docs 0 quantum-ready although 315 pass Crypto Agility. The demo's "Hardware refresh required 75%" equals Secure platforms not ready (968/1290 = 75.0%), consistent with "secure-platform failure ⇒ hardware refresh". "Quantum safe 5%" = 65/1290. Demo pie has no "Not eligible" slice, so the demo denominator is the evaluated set only.
 
@@ -918,7 +921,7 @@ Path `/ui/assessments/evaluated-assets/<serial>/quantum-readiness`; reached via 
 - **"Summary"** "16 results": tiles **9 Passed** (blue ✔), **7 Did not pass** (red ✖), **0 Inconclusive** (yellow ⚠), **0 Not applicable** (grey ⊘).
 - **"Results by rule"**: toolbar 🔍 Search · **Severity ▾** · **Result ▾** · **Audit focus ▾** · **Filters** · "16 results" · **Export**; columns **Rule ↕ · Severity ↕ · Result · Audit focus · ⚙**; rule names link to rule detail (not shown in demo). Result chip red pill "✖ Did not pass"; severity red dot + "Critical".
 
-**Asset pillar status logic [Inferred].** Three states: *Quantum ready*, *Quantum ready (with future software release)*, *Not quantum ready*. The demo device failed 5 communication rules yet shows "Quantum ready (with future software release)", while hardware-bound failures (Secure boot, Secure Storage) give "Not quantum ready". Hypothesis: a pillar is Not quantum ready if any rule failure needs hardware; "with future software release" if all failures are fixable by a future software release; Quantum ready if all pass. Note also that a WiFi rule failed on a wired C9300L switch, which a simulator should mirror rather than "correct".
+**Asset pillar status logic [Inferred].** Three states: *Quantum ready*, *Quantum ready (with future software release)*, *Not quantum ready*. The demo device failed 5 communication rules yet shows "Quantum ready (with future software release)", while hardware-bound failures (Secure boot, Secure Storage) give "Not quantum ready". This suggests that failures fixable by a future software release roll up to "Quantum ready (with future software release)" while hardware-bound failures give "Not quantum ready"; Cisco does not document the logic (gap). Also observed as-is: the "Data Plane: Layer 2: WiFi" rule shows "Did not pass" on a wired C9300L switch [Demo Nov-2026].
 
 ![Asset Quantum Readiness tab, top](screenshots/cisco_live_demo/06a_asset_quantum_readiness_tab_top.jpg)
 *Asset evaluation › Quantum Readiness: pillar summary cards. [Demo Nov-2026]*
@@ -979,17 +982,19 @@ Webinar corroboration: SSH rule drill-down "this device cannot pass the quantum 
 | Per asset per rule (tiles, pills) | Passed / Did not pass (SaaS "Did Not Pass", VA "Didn't pass") / Inconclusive / Not applicable | doc text "Pass, Fail, Warning, Error, Not applicable" (outdated) | [Docs screenshot] [VA screenshot] [Demo Nov-2026] |
 | Asset readiness badge (rule drill-down) | "Not ready" (red) | | [Docs screenshot] |
 | Asset pillar status | Quantum ready / Quantum ready (with future software release) / Not quantum ready | | [Demo Nov-2026] |
-| Fleet pillar bar | Ready / Not ready (demo); Quantum-ready / Not quantum-ready / undetermined (docs) | | [Demo Nov-2026] [Docs screenshot] |
+| Fleet pillar bar | Ready / Not ready | Superseded (Oct 2026): Quantum-ready / Not quantum-ready / undetermined | [Demo Nov-2026] [Docs screenshot] |
 | Asset Quantum Safe Status / remediation | Hardware refresh required (column, subtitle, pie) | VA guide six statuses: quantum-ready, hardware refresh required, software upgrade required, to be determined, missing asset information, not eligible. SaaS doc: hardware refresh required, to be determined, undetermined, not eligible | [Docs screenshot] [Docs text] |
-| Fleet remediation pie | Demo: Hardware refresh required / Software upgrade required / **Feature activation required** / Quantum safe. Docs: Hardware refresh required / To be determined / Not eligible | Press (Fierce): hardware refresh, software update, configuration change, feature activation. FAQ: "safe, need updates or refresh" | [Demo Nov-2026] [Docs screenshot] [Secondary] |
+| Fleet remediation pie | Hardware refresh required / Software upgrade required / **Feature activation required** / Quantum safe | Superseded (Oct 2026): Hardware refresh required / To be determined / Not eligible. Press (Fierce): hardware refresh, software update, configuration change, feature activation. FAQ: "safe, need updates or refresh" | [Demo Nov-2026] [Docs screenshot] [Secondary] |
 
-**Simulator remediation model (recommended):** `quantum_safe`, `hardware_refresh_required`, `software_upgrade_required`, `feature_activation_required` (shown in demo pie), plus `to_be_determined`, `missing_asset_information`, `not_eligible` (docs/VA; exclude from the demo-style pie or show as extra slices). **"Configuration change"** has never appeared in any Cisco GUI; keep it out of the UI [Demo Nov-2026] [Docs text] [Secondary].
+**Current fleet remediation buckets (spec):** Hardware refresh required, Software upgrade required, Feature activation required, Quantum safe [Demo Nov-2026]. The Quantum Safe Status column on rule detail pages was last documented with "Hardware refresh required" or "—" [Docs screenshot]; the VA guide lists statuses quantum-ready, hardware refresh required, software upgrade required, to be determined, missing asset information, not eligible [Docs text]. "Configuration change" (press only) has never appeared in a Cisco screen or doc [Secondary].
 
-Documented triggers: hardware refresh for Secure Boot failure, and for communication protocols "Not Supported" on that hardware (with suggested replacement platform) [Docs text]. Software upgrade = capable hardware, release lacks PQC [Inferred]. Feature activation = capability exists but not enabled/licensed [Inferred].
+**Superseded (older-version notes):** Oct-2026 pie buckets Hardware refresh required / To be determined / Not eligible (SaaS doc text adds "undetermined") [Docs screenshot] [Docs text].
+
+Documented triggers: hardware refresh for Secure Boot failure, and for communication protocols "Not Supported" on that hardware (with suggested replacement platform) [Docs text]. The triggers for "Software upgrade required" and "Feature activation required" are not documented (gap).
 
 ### 6.12 CBOM (beta)
 
-Device cryptographic bill of materials: beta since Jul 2026; Oct 2026 adds ASA/FTD "cipher suites, IKEv1/IKEv2 transform sets and proposals, and ISAKMP policy details" [Docs text]. **No screenshot, page or entry point is documented in any build**, and the demo shows none. Reachable via the AI Assistant "Assessments - Quantum" prompts ("cryptographic inventory (CBOM) visibility") and probably the API [Docs text] [Inferred]. Simulator: if mocked, label it "Beta" and mark it as speculative.
+Device cryptographic bill of materials: beta since Jul 2026; Oct 2026 adds ASA/FTD "cipher suites, IKEv1/IKEv2 transform sets and proposals, and ISAKMP policy details" [Docs text]. **No screenshot, page or entry point is documented in any build**, and the demo shows none. The only documented GUI touchpoint is the AI Assistant Prompt Library topic "Assessments - Quantum" ("cryptographic inventory (CBOM) visibility") [Docs text]. A CBOM screen, if any, is a gap.
 
 ### 6.13 Telemetry commands per OS (IQ Link)
 
@@ -1046,16 +1051,8 @@ Likely rule ↔ command mapping is given per rule in `data/pqc_rules_catalog.csv
 **W3. Drill from device to rules** (demo path: `scr-findings-by-asset` → `scr-asset-evaluation-summary` → `scr-asset-quantum-readiness`)
 1. Rail › **Findings by Asset**; filter by Product type / Product family; scan the readiness columns. 2. Click a **Name** → "<asset> Evaluation Results". 3. **More ▾ › Quantum Readiness**. 4. Read pillar cards, the 4 outcome tiles, then **Results by rule** filtered by Result / Audit focus; click a rule link for detail.
 
-**W4. Plan remediation and report**
-1. From W1/W2, **Export** the failing-asset list (.csv/.xls). 2. On the Rule Evaluations Insights banner choose **Full Analysis**; refocus ("prioritise by Importance and severity"); **Save** as a report; later **Regenerate** to create snapshots and track progress; **Download PDF**. 3. **Ask AI** for a hardware refresh plan (Prompt Library › Assessments - Quantum). 4. "Connect with your Cisco account team" per the alert panel; for refresh candidates the suggested platform (e.g., Cisco 8000 Series Secure Router) is on the Readiness tab. 5. After changes, wait for the next telemetry collection (≥ 24 h) and confirm via Last Evaluated / Evaluated on.
-
-### 6.18 Simulator notes for the quantum feature
-
-- Keep the three label families distinct: rail "Quantum-Safe Infrastructure", page "Quantum Readiness Assessment", tab "Quantum"/"Quantum Readiness".
-- Use the demo (16-rule, plane-based, Critical) model as default; optionally offer an "Oct-2026 docs" mode with the 8-rule model and docs labels.
-- Enforce consistency: fleet quantum-safe ≤ each pillar's ready count; pie percentages sum to 100; asset pillar statuses derive from rule results (see §6.8 hypothesis).
-- Show "Unable To Evaluate / Inconclusive" for assets without IQ Link CLI telemetry, and exclude Basic/No-support assets as not eligible.
-- Seed data: `data/simulator_seed_data.json`.
+**W4. Export, report and follow up**
+1. **Export** the table in view (.csv/.xls) from Results by rule, Findings by Asset, Rule Evaluations or a rule's asset table. 2. On an Insights banner choose **Full Analysis**; customize it in natural language (webinar example: refocused to "priority order across all severity tiers" for a compliance auditor); **Save** as a named report; **Regenerate** later to create snapshots; **Download PDF**. 3. **Ask AI** from the page, or use Prompt Library topic "Assessments - Quantum". 4. The alert panel directs users to "Connect with your Cisco account team to plan hardware refreshes"; for refresh cases the Readiness tab names a recommended platform (e.g., Cisco 8000 Series Secure Router). 5. Device changes appear only after the next telemetry collection and evaluation (IQ Link schedule ≥ 24 h); freshness shows in Last Evaluated / Evaluated on / Results for <date>.
 
 
 ---
@@ -1078,58 +1075,70 @@ Focus on GUI-visible changes. Source: monthly SaaS release notes and What's New 
 
 ## 8. Reconciled contradictions
 
-Rule: for GUI appearance, the Nov 2026 demo prevails; uncertainty flagged where the demo tenant may be atypical.
+Rule: the latest version is the spec. For GUI appearance the Nov 2026 demo is the spec; the older variant is superseded. Where the latest state is not shown, the resolution says so (gap).
 
-| # | Topic | Docs say | Demo / video says | Resolution |
+| # | Topic | Older docs / screenshots say | Latest (demo / video) says | Resolution (spec) |
 |---|---|---|---|---|
-| 1 | Feature name | Rail "Quantum Safe Infrastructure"; page "Quantum Readiness Assessment"; also Quantum Safe Readiness / Quantum Ready Assessment | Rail "Quantum-Safe Infrastructure"; Overview tab "Quantum"; asset tab "Quantum Readiness" | Use demo rail label + docs page title. |
-| 2 | Number of rules | 8 rules [VA screenshot] | 16 results per asset, plane-based names [Demo]; webinar "eight criteria" [Video] | 16-rule model is current; 8-rule model is Oct 2026. 9 passed rule names unknown. |
-| 3 | Rule severity | Secure Boot Critical, others High | All 7 visible failed rules Critical | Demo prevails; severities of unseen rules unknown. |
-| 4 | Rule table column | "Category" | "Audit focus" (asset view) | Demo uses "Audit focus" on the asset tab; assessment-page table in Nov 2026 not seen (flag). |
-| 5 | Pillar names | Quantum Safe Communications / Products / Crypto Agility | Secure communication / Secure platform(s) / Crypto agility | Demo labels; same concepts. FAQ/press already used "secure platform". |
-| 6 | Overview layout | One long page; quantum sections under "Quantum Readiness" | Tabs Summary / Quantum / Core Network / + | Demo prevails. Docs text even placed quantum widgets inside "Security Assessments". |
-| 7 | Roadmap card | "Quantum Safe Migration Progress", "quantum-ready", bar "by Dec 31, 2030" | "Quantum-Safe Migration Roadmap", "quantum-safe", milestones 25% Jan 2027 → 100% Jan 2030 | Demo prevails. Target year 2030 consistent; exact date differs (Dec 31 vs Jan). |
-| 8 | Alert pill | "★ Quantum Safe alert"; "0% of your networking assets are quantum-ready." | "◉ Quantum safety alert"; "Most networking assets detected are not quantum-safe." | Demo prevails (text may be data-driven). |
-| 9 | Standard selector | "CNSA 2.0 - NSA /CNSS ⌄" on the card | 🇺🇸 "CNSA 2.0 ▾"; transcripts: Australia, Canada, Japan, India; "defaults to US" | Only CNSA 2.0 confirmed; country list [Video]-only. Flag supports country keying [Inferred]. |
-| 10 | Pillar bar colours / legend | Yellow "Quantum-ready" / red "Not quantum-ready / undetermined" | Teal "Ready" / red "Not ready" | Demo prevails. |
-| 11 | Infrastructure Summary pie | Hardware refresh required / To be determined / Not eligible (docs text adds "undetermined") | Hardware refresh required / Software upgrade required / Feature activation required / Quantum safe | Demo prevails; docs buckets kept as additional statuses. "Feature activation" is now GUI-confirmed; "configuration change" still never seen. |
-| 12 | Asset status taxonomy | VA guide: six statuses incl. "software upgrade required", "missing asset information" | Asset pillar states incl. "Quantum ready (with future software release)" | Both layers exist (remediation status vs pillar status). |
+| 1 | Feature name | Rail "Quantum Safe Infrastructure"; page "Quantum Readiness Assessment"; also Quantum Safe Readiness / Quantum Ready Assessment | Rail "Quantum-Safe Infrastructure"; Overview tab "Quantum"; asset tab "Quantum Readiness" | Spec: rail "Quantum-Safe Infrastructure", tab "Quantum", asset tab "Quantum Readiness"; page title "Quantum Readiness Assessment" (last documented). |
+| 2 | Number of rules | 8 rules [VA screenshot] | 16 results per asset, plane-based names [Demo]; webinar "eight criteria" [Video] | Spec: 16-rule model. 8-rule model superseded. 9 rule names unknown (gap). |
+| 3 | Rule severity | Secure Boot Critical, others High | All 7 visible failed rules Critical | Spec: Critical for the 7 visible rules; others unknown (gap). |
+| 4 | Rule table column | "Category" | "Audit focus" (asset view) | Spec: "Audit focus" on the asset tab. Nov-2026 assessment-page table not shown (gap). |
+| 5 | Pillar names | Quantum Safe Communications / Products / Crypto Agility | Secure communication / Secure platform(s) / Crypto agility | Spec: demo labels. |
+| 6 | Overview layout | One long page; quantum sections under "Quantum Readiness" | Tabs Summary / Quantum / Core Network / + | Spec: tabs. Single page remains the VA v1.3.0 layout. |
+| 7 | Roadmap card | "Quantum Safe Migration Progress", "quantum-ready", bar "by Dec 31, 2030" | "Quantum-Safe Migration Roadmap", "quantum-safe", milestones 25% Jan 2027 → 100% Jan 2030 | Spec: demo card and milestones. |
+| 8 | Alert pill | "★ Quantum Safe alert"; "0% of your networking assets are quantum-ready." | "◉ Quantum safety alert"; "Most networking assets detected are not quantum-safe." | Spec: demo text. |
+| 9 | Standard selector | "CNSA 2.0 - NSA /CNSS ⌄" on the card | 🇺🇸 "CNSA 2.0 ▾"; transcripts: Australia, Canada, Japan, India; "defaults to US" | Spec: 🇺🇸 "CNSA 2.0 ▾". Other options unconfirmed (gap). |
+| 10 | Pillar bar colours / legend | Yellow "Quantum-ready" / red "Not quantum-ready / undetermined" | Teal "Ready" / red "Not ready" | Spec: teal/red. |
+| 11 | Infrastructure Summary pie | Hardware refresh required / To be determined / Not eligible (docs text adds "undetermined") | Hardware refresh required / Software upgrade required / Feature activation required / Quantum safe | Spec: the four demo buckets. "Configuration change" never seen on screen. |
+| 12 | Asset status taxonomy | VA guide: six statuses incl. "software upgrade required", "missing asset information" | Asset pillar states incl. "Quantum ready (with future software release)" | Both are current, at different levels (asset remediation status vs pillar status). |
 | 13 | Rule-level results | Doc text "Pass, Fail, Warning, Error, Not applicable" | Screens: Passed / Did not pass / Inconclusive / Not applicable | Screen labels. "Unable To Evaluate" (table) ≈ "Inconclusive" (tiles) [Inferred]. |
 | 14 | Summary labels | Doc text "Rules evaluated / Assets evaluated" | Screens "Rule Evaluation Count / Entitled Asset Count" (VA "Rule evaluations / Entitled assets") | Screen labels. |
 | 15 | Deep Insight tags | Critical / Opportunity / Trend / Positive | Screenshot "Problem" | "Problem" observed; full set unverified. |
-| 16 | Assessments rail | Includes Software Release Conformance, Certificate Expiration, Priority Bugs; Quantum before Field Notices | Omits those three; Field Notices before Quantum-Safe Infrastructure; adds "Settings" | Demo order; flag that the demo tenant may hide modules (tenant config) [Inferred]. |
-| 17 | Asset findings naming | Rail "Findings by Asset", page "Asset Findings" | Rail and page "Findings by Asset"; back link "← Findings By Asset" | Demo prevails. |
-| 18 | Launchpad cards | "Modules" card; embedded AI Assistant card; no left rail | "Applications" card; Resilient Infrastructure Playbook card; left rail (Launchpad, Dashboards, Cisco Support Tiers) | Demo prevails, but "Applications" contradicts the Jul 2026 docs rename to "modules": possible demo/lab build (flag). |
-| 19 | Header AI icon | AI ring icon in top bar | No AI icon; AI via "Ask AI" | Demo prevails; flag as possible tenant/config difference. |
-| 20 | Feedback control | Floating round purple thumbs button | Vertical "Feedback" tab on right edge | Demo prevails. |
-| 21 | Home menu | "Home menu > Assets / Assessments / Support / System Settings" | Popover: Home; Applications (Assets, Support, Assessments, Automated Validation Framework); System (System Settings); "(Not running)" states | Demo prevails; AVF and "(Not running)" undocumented. |
+| 16 | Assessments rail | Includes Software Release Conformance, Certificate Expiration, Priority Bugs; Quantum before Field Notices | Omits those three; Field Notices before Quantum-Safe Infrastructure; adds "Settings" | Spec: demo rail. Current placement of the three documented assessments is a gap. |
+| 17 | Asset findings naming | Rail "Findings by Asset", page "Asset Findings" | Rail and page "Findings by Asset"; back link "← Findings By Asset" | Spec: "Findings by Asset". |
+| 18 | Launchpad cards | "Modules" card; embedded AI Assistant card; no left rail | "Applications" card; Resilient Infrastructure Playbook card; left rail (Launchpad, Dashboards, Cisco Support Tiers) | Spec: demo Launchpad ("Applications"). Whether the AI card exists below the fold is a gap. |
+| 19 | Header AI icon | AI ring icon in top bar | No AI icon; AI via "Ask AI" | Spec: no header AI icon. |
+| 20 | Feedback control | Floating round purple thumbs button | Vertical "Feedback" tab on right edge | Spec: right-edge tab. |
+| 21 | Home menu | "Home menu > Assets / Assessments / Support / System Settings" | Popover: Home; Applications (Assets, Support, Assessments, Automated Validation Framework); System (System Settings); "(Not running)" states | Spec: demo popover. AVF content and "(Not running)" meaning are gaps. |
 | 22 | Asset drill-down tabs | Docs: Readiness / Asset and Rule Info (SaaS); Result / Asset and Rule Information (VA) | Asset evaluation page with More ▾ › Quantum Readiness | Both exist: rule-centric vs asset-centric routes. |
 | 23 | Telemetry pre-condition | Quantum page: Cisco IQ Link only; tier footnote names cloud connectors too | Webinars steer to IQ Link | IQ Link required for full coverage. |
-| 24 | Wireless coverage | WiFi/Wireless rule exists; C9800 WLC not in product list | WiFi rule failed on a wired C9300L in demo | Unresolved; verify in tenant. |
+| 24 | Wireless coverage | WiFi/Wireless rule exists; C9800 WLC not in product list | WiFi rule failed on a wired C9300L in demo | Unresolved (gap). |
 | 25 | On-demand runs | FAQ: no UI run; concept doc: "triggered on demand…"; API runs point-in-time | — | No UI button; API only. |
-| 26 | Results date | Docs results Oct 2026 | Demo results "Apr 21, 2026" though recorded Nov 9, 2026 | Demo tenant uses seeded/static data (flag). |
-| 27 | Findings counts | Overview evaluated 1,290 | Findings by Asset 5,332 rows | Unexplained; probably all inventory rows [Inferred]. |
+| 26 | Results date | Docs results Oct 2026 | Demo results "Apr 21, 2026" though recorded Nov 9, 2026 | Dates are tenant data, not UI constants. |
+| 27 | Findings counts | Overview evaluated 1,290 | Findings by Asset 5,332 rows | Unexplained (gap). |
 | 28 | Recommended software version | Jul 2026 note snippet ties "recommended version" to quantum assessment | — | Likely belongs to Software Release Conformance [Inferred]. |
 | 29 | FAQ staleness | FAQ: partner roles and programmatic export "FY27" | Oct 2026 notes: both shipped | Oct 2026 notes win. |
-| 30 | Playbook structure | 3 tabs with step cards | Webinars: 3-step cycle vs 4 steps | Steps are cards inside tabs [Inferred]. |
+| 30 | Playbook structure | 3 tabs with step cards | Webinars: 3-step cycle vs 4 steps | Last documented: 3 tabs with step cards. |
 
 ---
 
 ## 9. Known gaps and open questions
 
-1. **Nine passed rule names** of the 16-rule model, their severities and audit focus; whether the assessment page's Rule Evaluations table also changed to 16 plane-based rules in Nov 2026.
-2. **Pass criteria** for every rule (algorithms, protocol modes, capability vs configured use).
-3. **Full standards list** and each standard's milestones/target date; what the flag selector offers.
-4. **Remediation bucket logic** (exact triggers for software upgrade vs feature activation).
-5. **Asset pillar status logic** (why five communication failures still give "Quantum ready (with future software release)").
-6. **CBOM** UI (none documented anywhere).
-7. **Asset "risk score"** mentioned in docs for the asset Quantum Readiness tab; never seen.
-8. **Core Network** tab, **Assessments › Settings**, **Automated Validation Framework**, **"(Not running)"** semantics.
-9. **Notifications panel** content; **Help menu** exact order; **System Settings** visuals (no images).
-10. Whether the demo tenant reflects production SaaS (seeded Apr 2026 data, "Applications" wording, missing rail items, no header AI icon).
-11. Pagination behaviour, empty states (other than VA IdP), error states, toasts other than "Dashboard Saved".
-12. Rule detail and Export output in the Nov 2026 build; Ask AI responses for quantum.
-13. Unretrieved sources likely to settle several gaps: video "Cisco IQ: Quantum ready assessment demo" (2:52), Cisco Live deck BRKCX-1007, demo narration audio (not transcribed).
+Everything below is unknown from the available evidence. None of it should be filled in.
+
+**Quantum Readiness**
+1. Names, severities and audit focus of the **9 rules** not shown in the 16-rule asset view; whether SSH, IPsec RFC 9370, SD-WAN and Encryption Method Swapping still exist.
+2. The Nov-2026 look of the **Quantum Readiness Assessment page**, **rule detail**, **asset Readiness** and **Asset and Rule Info** screens (last documented Oct 2026), including whether the page table lists 16 plane-based rules.
+3. **Pass criteria** for every rule (algorithms, protocol modes, capability vs configured use).
+4. **Standard selector** options and per-standard milestones; what changing the standard does.
+5. Triggers for **Software upgrade required** and **Feature activation required**; the asset **pillar status logic**.
+6. **CBOM** screen (none documented).
+7. Asset "**risk score**" mentioned in docs for the asset Quantum Readiness tab (never seen).
+8. Findings by Asset: off-screen columns, row count (5,332) vs evaluated assets (1,290).
+
+**Navigation and shell**
+9. Overview **"+"** tab function and **Core Network** tab content.
+10. **Assessments › Settings**, **Automated Validation Framework**, **"(Not running)"** meaning.
+11. Current placement of **Software Release Conformance**, **Certificate Expiration**, **Priority Bugs** (rail) and of asset tabs **Software Version**, **Certificates**, **Priority Bugs**.
+12. Where **Playbooks**, **Reports**, **Data Lens** and **Resources > Cisco IQ API Docs** are reached from the Nov-2026 Home; Launchpad tiles below the fold; whether the embedded AI Assistant card still exists.
+13. **Notifications** panel; **Help menu** order; **Cisco Support Tiers** page content.
+
+**Other modules**
+14. Visuals for **System Settings**, **Support**, **Data Lens**, **Peer Benchmarks**, **asset detail**, **case wizard**, **report detail** (text-only evidence).
+15. Pagination, empty states (other than VA IdP), error states and toasts other than "Dashboard Saved".
+16. Export file contents; Ask AI responses for quantum.
+
+**Unretrieved sources** likely to settle several gaps: video "Cisco IQ: Quantum ready assessment demo" (2:52); Cisco Live deck BRKCX-1007; the demo narration audio (not transcribed).
 
 ---
 
